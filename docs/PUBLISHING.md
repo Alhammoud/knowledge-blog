@@ -49,6 +49,14 @@ Slugs contain Unicode letters/numbers separated by hyphens; keep them stable aft
 
 Categories: `philosophy`, `science`, `psychology`, `evolution`, `critical-thinking`, `human-behavior`, `reflections`. Display names are translated centrally. Tags may be Arabic, English, or German, and are local to each edition.
 
+## Remote editorial workflow (ChatGPT or another GitHub client)
+
+A client without a local Node.js runtime can create a draft branch and PR through GitHub. After the owner explicitly approves the exact article text, verify the reviewed revision, set publication metadata, and record the SHA-256 of the final UTF-8 bytes with CRLF normalized to LF, as in `fingerprint`. Commit the article and ledger atomically. Use GitHub Actions to validate the actual repository; do not claim to have run a local formatter or approval CLI when unavailable. Editorial changes require renewed approval.
+
+For unattended merging of an explicitly approved PR, enable Allow auto-merge in repository settings and require the Validate site check and a pull request on `main`, without bypassing the required check. A solo owner should not require a self-review GitHub cannot accept. Enable auto-merge only for the specific approved PR; otherwise merge after confirming all checks passed. Check the Pages deployment run and the public URL before reporting successful publication.
+
+Repository administration may require the GitHub settings UI once. No personal access token or extra server is necessary.
+
 ## Translation linking
 
 Give corresponding articles the same `translationKey`, but their own title, body, `lang`, `urlSlug`, and approval. Paths can differ, e.g. `/en/articles/learning-to-question/` and `/de/articles/fragen-lernen/`.

@@ -4,11 +4,11 @@ import {
   symlinkSync,
   readFileSync,
   writeFileSync,
-  readdirSync,
+  mkdirSync,
   rmSync,
   existsSync,
 } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import matter from 'gray-matter';
@@ -38,23 +38,37 @@ try {
   ])
     cpSync(join(source, file), join(dir, file), { recursive: true });
   symlinkSync(join(source, 'node_modules'), join(dir, 'node_modules'), 'dir');
+  // Keep the fixture build independent of all real articles and approvals.
+  // The actual repository is validated separately by npm run validate.
+  const contentRoot = join(dir, 'src/content/articles');
+  rmSync(contentRoot, { recursive: true, force: true });
+  const fixtures = [
+    'ar/learning-to-question.mdx',
+    'ar/notebook-margins.md',
+    'en/learning-to-question.md',
+    'de/learning-to-question.md',
+  ];
   const ledger = {};
-  for (const lang of ['ar', 'en', 'de'])
-    for (const file of readdirSync(join(dir, 'src/content/articles', lang))) {
-      const key = `src/content/articles/${lang}/${file}`;
-      const input = readFileSync(join(dir, key), 'utf8'),
-        parsed = matter(input);
-      // These are synthetic approvals ONLY in a disposable copy. The source drafts are never changed.
-      parsed.data.status = 'published';
-      parsed.data.publishedAt = '2026-01-01';
-      const raw = matter.stringify(parsed.content, parsed.data);
-      writeFileSync(join(dir, key), raw);
-      ledger[key] = {
-        sha256: fingerprint(raw),
-        editor: 'test-fixture',
-        approvedAt: '2026-01-01T00:00:00Z',
-      };
-    }
+  for (const file of fixtures) {
+    const key = `src/content/articles/${file}`;
+    const target = join(dir, key);
+    mkdirSync(dirname(target), { recursive: true });
+    const input = readFileSync(
+      join(source, 'tests/fixtures/articles', `${file}.fixture`),
+      'utf8',
+    );
+    const parsed = matter(input);
+    // Synthetic approvals are limited to dedicated test fixtures.
+    parsed.data.status = 'published';
+    parsed.data.publishedAt = '2026-01-01';
+    const raw = matter.stringify(parsed.content, parsed.data);
+    writeFileSync(target, raw);
+    ledger[key] = {
+      sha256: fingerprint(raw),
+      editor: 'test-fixture',
+      approvedAt: '2026-01-01T00:00:00Z',
+    };
+  }
   writeFileSync(join(dir, 'editorial/approvals.json'), JSON.stringify(ledger));
   const draft = `---\ntitle: Secret unpublished marker Z91\ndescription: This article must never reach any generated public output.\nlang: en\nurlSlug: secret-draft\nstatus: draft\ncategory: science\n---\nPRIVATE_DRAFT_CANARY_Z91\n`;
   writeFileSync(join(dir, 'src/content/articles/en/secret-draft.md'), draft);
