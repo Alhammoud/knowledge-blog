@@ -1,6 +1,6 @@
 # Deployment and operations
 
-The deployment workflow builds only `main`. Pull requests validate without publishing. `npm ci` uses the lockfile. Type/schema/editorial/unit/static checks and browser tests must pass before the production artifact is uploaded. Only the deploy job receives `pages: write` and `id-token: write`. Actions are pinned by commit; Dependabot proposes updates.
+The deployment workflow builds only `main`. Pull requests validate without publishing. `npm ci` uses the lockfile. Type/schema/editorial/unit/static checks and browser tests must pass before the production artifact is uploaded. The build job has read-only Pages access so `configure-pages` can retrieve site metadata. Only the deploy job receives `pages: write` and `id-token: write`. Actions are pinned by commit; Dependabot proposes updates.
 
 ## GitHub Pages
 

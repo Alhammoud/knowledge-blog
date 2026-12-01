@@ -20,6 +20,12 @@ Browser-download restrictions prevented Playwright's matching browser download i
 
 Real sample articles remain drafts. Synthetic approvals exist only in the integration test's disposable copy and are deleted after the run. The public homepage intentionally shows a polished empty state until the owner approves real writing.
 
+## GitHub-hosted verification
+
+The full **Validate site** workflow passed both on the implementation PR and on the merged `main` commit (`72e8dec`). This included matching Playwright Chromium, production browser checks, and all isolated published-fixture tests.
+
+The first deployment passed every build and browser check, then stopped at `configure-pages` with “Get Pages site failed” / “Not Found”. The workflow now explicitly grants the build job `pages: read`; the repository still needs Pages activated with GitHub Actions as its source. No article approval was added.
+
 ## External setup boundaries
 
 GitHub Pages activation, protected branch/ruleset configuration, and environment reviewers require repository administration settings. Source and workflow configuration do not imply those settings have been enabled. No paid services, runtime API keys, or backend are required.
