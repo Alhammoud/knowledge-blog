@@ -1,0 +1,58 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ArticleList from '../../../components/ArticleList.astro';
+import {
+  getArticles,
+  tagSlug,
+  draftPreview,
+  type Article,
+} from '../../../lib/articles';
+import { localePath, ui, type Locale } from '../../../lib/site';
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  const groups = new Map<
+    string,
+    { lang: Locale; tag: string; articles: Article[] }
+  >();
+  for (const article of articles)
+    for (const tag of article.data.tags) {
+      const key = `${article.data.lang}/${tagSlug(tag)}`;
+      if (!groups.has(key))
+        groups.set(key, { lang: article.data.lang, tag, articles: [] });
+      groups.get(key)!.articles.push(article);
+    }
+  return [...groups.values()].map((group) => ({
+    params: { lang: group.lang, tag: tagSlug(group.tag) },
+    props: group,
+  }));
+}
+interface Props {
+  lang: Locale;
+  tag: string;
+  articles: Article[];
+}
+const { lang, tag, articles } = Astro.props,
+  t = ui[lang];
+---
+
+<Base
+  lang={lang}
+  title={`# ${tag}`}
+  alternatives={{
+    [lang]: localePath(lang, `tags/${encodeURIComponent(tagSlug(tag))}/`),
+  }}
+  noindex={draftPreview}
+>
+  <header class="page-heading">
+    <a class="eyebrow" href={localePath(lang, 'tags/')}>
+      {t.tags}
+    </a>
+    <h1># {tag}</h1>
+    <p>
+      {articles.length} {t.articles}
+    </p>
+  </header>
+  <section class="archive-list" aria-label={t.archive}>
+    <ArticleList articles={articles} lang={lang} />
+  </section>
+</Base>

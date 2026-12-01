@@ -1,0 +1,23 @@
+---
+import { ui, localePath, type Locale } from '../lib/site';
+import Icon from './Icon.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props,
+  t = ui[lang];
+---
+
+<div class="empty-state">
+  <span class="empty-symbol" aria-hidden="true">
+    <Icon name="asterisk" size={70} />
+  </span>
+  <div>
+    <h3>{t.emptyTitle}</h3>
+    <p>{t.emptyText}</p>
+    <a class="text-link" href={localePath(lang, 'about/')}>
+      {t.emptyLink}
+      <Icon name="arrow" size={16} />
+    </a>
+  </div>
+</div>

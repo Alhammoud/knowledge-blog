@@ -1,0 +1,45 @@
+{
+  "name": "knowledge-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "dev:drafts": "node scripts/preview-drafts.mjs",
+    "check": "astro check && node scripts/editorial.mjs check",
+    "build": "node scripts/editorial.mjs check && astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs",
+    "test:site": "node scripts/check-site.mjs",
+    "test:e2e": "playwright test",
+    "validate": "npm run check && npm test && npm run build && npm run test:site",
+    "new:article": "node scripts/editorial.mjs new",
+    "approve": "node scripts/editorial.mjs approve",
+    "test:integration": "node scripts/test-integration.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@astrojs/mdx": "8.1.6",
+    "@astrojs/rss": "4.0.19",
+    "@astrojs/sitemap": "3.7.6",
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/source-serif-4": "5.3.1",
+    "@fontsource/amiri": "5.3.0",
+    "@fontsource/noto-sans-arabic": "5.3.0",
+    "astro": "7.4.13",
+    "gray-matter": "4.0.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "cheerio": "1.2.0",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3"
+  }
+}

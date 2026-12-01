@@ -1,0 +1,53 @@
+---
+import { articlePath, readingTime, type Article } from '../lib/articles';
+import { categoryNames, formatDate, localePath, ui } from '../lib/site';
+import Icon from './Icon.astro';
+interface Props {
+  article: Article;
+  index?: number;
+  featured?: boolean;
+}
+const { article, index, featured = false } = Astro.props;
+const d = article.data,
+  t = ui[d.lang];
+---
+
+<article class:list={['article-card', { 'featured-card': featured }]}>
+  {index !== undefined && (
+    <span class="article-number" aria-hidden="true">
+      {String(index + 1).padStart(2, '0')}
+    </span>
+  )}
+  <div class="article-card-content">
+    <div class="eyebrow">
+      <a href={localePath(d.lang, `categories/${d.category}/`)}>
+        {categoryNames[d.category][d.lang]}
+      </a>
+      <span>·</span>
+      <span>
+        {readingTime(article)} {t.min}
+      </span>
+    </div>
+    <h3>
+      <a href={articlePath(article)}>{d.title}</a>
+    </h3>
+    <p>{d.description}</p>
+    <div class="article-card-bottom">
+      {d.publishedAt ? (
+        <time datetime={d.publishedAt.toISOString()}>
+          {formatDate(d.publishedAt, d.lang)}
+        </time>
+      ) : (
+        <span>{t.draft}</span>
+      )}
+      <a
+        class="read-link"
+        href={articlePath(article)}
+        aria-label={`${t.read}: ${d.title}`}
+      >
+        <span>{t.read}</span>
+        <Icon name="arrow" size={17} />
+      </a>
+    </div>
+  </div>
+</article>

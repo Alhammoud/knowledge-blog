@@ -1,0 +1,48 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EmptyState from '../../../components/EmptyState.astro';
+import { getArticles, tagSlug, draftPreview } from '../../../lib/articles';
+import { locales, localePath, ui, type Locale } from '../../../lib/site';
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Locale,
+  t = ui[lang],
+  articles = await getArticles(lang);
+const tags = [...new Set(articles.flatMap((a) => a.data.tags))].sort((a, b) =>
+  a.localeCompare(b, lang),
+);
+---
+
+<Base
+  lang={lang}
+  title={t.tags}
+  alternatives={Object.fromEntries(
+    locales.map((l) => [l, localePath(l, 'tags/')]),
+  )}
+  noindex={draftPreview}
+>
+  <header class="page-heading">
+    <p class="eyebrow">{t.archive}</p>
+    <h1>{t.tags}</h1>
+  </header>
+  <section class="archive-list">
+    {tags.length ? (
+      <div class="chips">
+        {tags.map((tag) => (
+          <a
+            class="chip"
+            href={localePath(lang, `tags/${encodeURIComponent(tagSlug(tag))}/`)}
+          >
+            # {tag}{' '}
+            <span>
+              ({articles.filter((a) => a.data.tags.includes(tag)).length})
+            </span>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <EmptyState lang={lang} />
+    )}
+  </section>
+</Base>

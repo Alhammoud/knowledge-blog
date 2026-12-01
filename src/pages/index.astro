@@ -1,0 +1,24 @@
+---
+import { localePath, site, locales, languageNames } from '../lib/site';
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title.ar}</title>
+    <meta http-equiv="refresh" content={`0;url=${localePath('ar')}`} />
+    <link rel="canonical" href={new URL(localePath('ar'), Astro.site)} />
+  </head>
+  <body>
+    <h1>{site.title.ar}</h1>
+    {locales.map((lang) => (
+      <p>
+        <a href={localePath(lang)} lang={lang}>
+          {languageNames[lang]}
+        </a>
+      </p>
+    ))}
+  </body>
+</html>

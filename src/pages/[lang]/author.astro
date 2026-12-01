@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { getArticles, draftPreview } from '../../lib/articles';
+import { locales, localePath, ui, site, type Locale } from '../../lib/site';
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Locale,
+  t = ui[lang],
+  articles = await getArticles(lang);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: site.author[lang],
+    description: t.authorBio,
+  },
+};
+---
+
+<Base
+  lang={lang}
+  title={site.author[lang]}
+  description={t.authorBio}
+  alternatives={Object.fromEntries(
+    locales.map((l) => [l, localePath(l, 'author/')]),
+  )}
+  structuredData={schema}
+  noindex={draftPreview}
+>
+  <header class="page-heading author-heading">
+    <div class="author-monogram" aria-hidden="true">
+      {lang === 'ar' ? 'ز ح' : 'ZA'}
+    </div>
+    <div>
+      <p class="eyebrow">{t.author}</p>
+      <h1>{site.author[lang]}</h1>
+      <p>{t.authorBio}</p>
+    </div>
+  </header>
+  <section class="author-intro prose">
+    <h2>{t.authorIntro}</h2>
+    <p>{t.authorText}</p>
+  </section>
+  <section class="writing-section">
+    <div class="section-heading">
+      <h2>{t.authorArticles}</h2>
+    </div>
+    <ArticleList lang={lang} articles={articles} />
+  </section>
+</Base>
