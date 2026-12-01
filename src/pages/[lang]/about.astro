@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import { locales, localePath, ui, type Locale } from '../../lib/site';
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Locale,
+  t = ui[lang];
+---
+
+<Base
+  lang={lang}
+  title={t.about}
+  description={t.aboutIntro}
+  alternatives={Object.fromEntries(
+    locales.map((l) => [l, localePath(l, 'about/')]),
+  )}
+>
+  <header class="page-heading">
+    <p class="eyebrow">{t.about}</p>
+    <h1>{t.aboutTitle}</h1>
+    <p>{t.aboutIntro}</p>
+  </header>
+  <div class="about-layout">
+    <div class="prose">
+      <p>{t.aboutText}</p>
+      <h2>{t.editorial}</h2>
+      <p>{t.editorialText}</p>
+      <h2>{t.privacy}</h2>
+      <p>{t.privacyText}</p>
+      <p>
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+          {t.hostingPolicy}
+        </a>
+      </p>
+    </div>
+    <aside class="principles">
+      {t.principles.map((principle, i) => (
+        <div>
+          <span>{String(i + 1).padStart(2, '0')}</span>
+          <p>{principle}</p>
+        </div>
+      ))}
+    </aside>
+  </div>
+</Base>

@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import Orbit from '../../components/Orbit.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import Icon from '../../components/Icon.astro';
+import { getArticles, draftPreview } from '../../lib/articles';
+import {
+  locales,
+  localePath,
+  ui,
+  categoryNames,
+  type Locale,
+  type Category,
+} from '../../lib/site';
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Locale,
+  t = ui[lang];
+const articles = await getArticles(lang);
+const alternatives = Object.fromEntries(locales.map((l) => [l, localePath(l)]));
+---
+
+<Base lang={lang} alternatives={alternatives} noindex={draftPreview}>
+  {draftPreview && <p class="draft-banner">{t.draft}</p>}
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span class="accent-dot"></span>
+        {t.eyebrow}
+      </p>
+      <h1>
+        {t.hero.split('\n').map((line) => (
+          <span>{line}</span>
+        ))}
+      </h1>
+      <p class="hero-description">{t.heroText}</p>
+      <div class="hero-actions">
+        <a class="button" href={localePath(lang, 'categories/')}>
+          {t.explore}
+          <Icon name="arrow" size={18} />
+        </a>
+        <a class="quiet-link" href={localePath(lang, 'about/')}>
+          {t.readAbout}
+        </a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <Orbit />
+      <p>
+        {lang === 'ar'
+          ? 'الإنسان في مركز السؤال'
+          : lang === 'de'
+            ? 'DER MENSCH IM MITTELPUNKT'
+            : 'THE HUMAN AT THE HEART OF THE QUESTION'}
+      </p>
+    </div>
+  </section>
+  <section class="writing-section">
+    <div class="section-heading">
+      <h2>{t.latest}</h2>
+      <a class="text-link" href={localePath(lang, 'articles/')}>
+        {t.all}
+        <Icon name="arrow" size={16} />
+      </a>
+    </div>
+    <ArticleList
+      articles={[...articles]
+        .sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
+        .slice(0, 4)}
+      lang={lang}
+    />
+  </section>
+  <aside class="margin-note">
+    <p class="eyebrow">{t.noteLabel}</p>
+    <h2>{t.noteTitle}</h2>
+    <p>{t.noteText}</p>
+    <span class="note-asterisk" aria-hidden="true">
+      <Icon name="asterisk" size={130} />
+    </span>
+  </aside>
+  <section class="topics-section">
+    <div class="section-heading">
+      <div>
+        <h2>{t.browse}</h2>
+        <p>{t.browseText}</p>
+      </div>
+    </div>
+    <div class="topic-grid">
+      {(Object.keys(categoryNames) as Category[]).map((category, i) => (
+        <a
+          class="topic-card"
+          href={localePath(lang, `categories/${category}/`)}
+        >
+          <span class="topic-index">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{categoryNames[category][lang]}</h3>
+          <div>
+            <span>
+              {articles.filter((a) => a.data.category === category).length}{' '}
+              {t.articles}
+            </span>
+            <Icon name="arrow" size={18} />
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

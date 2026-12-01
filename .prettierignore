@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+package-lock.json
+public/font-licenses/
+test-results/
+playwright-report/
+editorial/approvals.json
+# Article bytes are bound to an approval; format articles explicitly before approval.
+src/content/articles/

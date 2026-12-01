@@ -1,0 +1,8 @@
+# Enable required code-owner reviews in the main branch ruleset to enforce this.
+/src/content/ @Alhammoud
+/editorial/ @Alhammoud
+/scripts/ @Alhammoud
+/.github/ @Alhammoud
+/astro.config.mjs @Alhammoud
+/src/lib/articles.ts @Alhammoud
+/src/content.config.ts @Alhammoud

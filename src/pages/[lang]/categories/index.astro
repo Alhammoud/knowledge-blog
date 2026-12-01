@@ -1,0 +1,49 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { getArticles, draftPreview } from '../../../lib/articles';
+import {
+  locales,
+  localePath,
+  ui,
+  categoryNames,
+  type Locale,
+  type Category,
+} from '../../../lib/site';
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Locale,
+  t = ui[lang],
+  articles = await getArticles(lang);
+---
+
+<Base
+  lang={lang}
+  title={t.categories}
+  alternatives={Object.fromEntries(
+    locales.map((l) => [l, localePath(l, 'categories/')]),
+  )}
+  noindex={draftPreview}
+>
+  <header class="page-heading">
+    <p class="eyebrow">{t.browse}</p>
+    <h1>{t.categories}</h1>
+    <p>{t.browseText}</p>
+  </header>
+  <div class="topic-grid category-page">
+    {(Object.keys(categoryNames) as Category[]).map((category, i) => (
+      <a class="topic-card" href={localePath(lang, `categories/${category}/`)}>
+        <span class="topic-index">{String(i + 1).padStart(2, '0')}</span>
+        <h2>{categoryNames[category][lang]}</h2>
+        <div>
+          <span>
+            {articles.filter((a) => a.data.category === category).length}{' '}
+            {t.articles}
+          </span>
+          <Icon name="arrow" />
+        </div>
+      </a>
+    ))}
+  </div>
+</Base>

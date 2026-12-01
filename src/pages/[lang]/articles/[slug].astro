@@ -1,0 +1,247 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import Icon from '../../../components/Icon.astro';
+import {
+  getArticles,
+  articlePath,
+  translations,
+  relatedArticles,
+  readingTime,
+  tagSlug,
+  draftPreview,
+  type Article,
+} from '../../../lib/articles';
+import {
+  ui,
+  site,
+  localePath,
+  categoryNames,
+  formatDate,
+  languageNames,
+} from '../../../lib/site';
+export async function getStaticPaths() {
+  return (await getArticles()).map((article) => ({
+    params: { lang: article.data.lang, slug: article.data.urlSlug },
+    props: { article },
+  }));
+}
+interface Props {
+  article: Article;
+}
+const { article } = Astro.props,
+  d = article.data,
+  lang = d.lang,
+  t = ui[lang];
+const { Content, headings } = await render(article);
+const all = await getArticles(),
+  linked = translations(article, all),
+  related = relatedArticles(article, all);
+const alternatives = Object.fromEntries(
+  linked.map((a) => [a.data.lang, articlePath(a)]),
+);
+const canonical = new URL(articlePath(article), Astro.site).href;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  inLanguage: lang,
+  url: canonical,
+  mainEntityOfPage: canonical,
+  datePublished: d.publishedAt?.toISOString(),
+  dateModified: (d.updatedAt ?? d.publishedAt)?.toISOString(),
+  author: {
+    '@type': 'Person',
+    name: site.author[lang],
+    url: new URL(localePath(lang, 'author/'), Astro.site).href,
+  },
+  citation: d.references.map((r) => r.url),
+};
+---
+
+<Base
+  lang={lang}
+  title={d.title}
+  description={d.description}
+  alternatives={alternatives}
+  noindex={draftPreview}
+  type="article"
+  publishedAt={d.publishedAt}
+  updatedAt={d.updatedAt}
+  structuredData={schema}
+>
+  <article class="article-page">
+    {draftPreview && <p class="draft-banner">{t.draft}</p>}
+    <header class="article-heading">
+      <a class="eyebrow" href={localePath(lang, `categories/${d.category}/`)}>
+        {categoryNames[d.category][lang]}
+      </a>
+      <h1>{d.title}</h1>
+      <p class="article-deck">{d.description}</p>
+      <div class="article-meta">
+        <a href={localePath(lang, 'author/')}>{site.author[lang]}</a>
+        <span>·</span>
+        {d.publishedAt && (
+          <time datetime={d.publishedAt.toISOString()}>
+            {formatDate(d.publishedAt, lang)}
+          </time>
+        )}
+        <span>·</span>
+        <span>
+          {readingTime(article)} {t.min}
+        </span>
+      </div>
+      {d.updatedAt && (
+        <p class="updated">
+          {t.updated}:{' '}
+          <time datetime={d.updatedAt.toISOString()}>
+            {formatDate(d.updatedAt, lang)}
+          </time>
+        </p>
+      )}
+      {linked.length > 1 && (
+        <nav class="article-translations" aria-label={t.translations}>
+          {linked.map((a) => (
+            <a
+              lang={a.data.lang}
+              href={articlePath(a)}
+              aria-current={a.id === article.id ? 'page' : undefined}
+            >
+              {languageNames[a.data.lang]}
+            </a>
+          ))}
+        </nav>
+      )}
+    </header>
+    <div class="reading-layout">
+      <aside class="toc">
+        <details open>
+          <summary>{t.toc}</summary>
+          <nav aria-label={t.toc}>
+            <ol>
+              {toc.map((h) => (
+                <li class:list={{ nested: h.depth === 3 }}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+              {d.references.length > 0 && (
+                <li>
+                  <a href="#scientific-references">{t.references}</a>
+                </li>
+              )}
+            </ol>
+          </nav>
+        </details>
+      </aside>
+      <div>
+        <div class="prose">
+          <Content />
+        </div>
+        {d.references.length > 0 && (
+          <section class="references" id="scientific-references">
+            <h2>{t.references}</h2>
+            <ol>
+              {d.references.map((r) => (
+                <li id={`ref-${r.id}`}>
+                  <a href={r.url} dir="auto" rel="noopener noreferrer">
+                    {r.title}
+                  </a>
+                  <p dir="auto">
+                    {r.authors}
+                    {r.year && <> ({r.year})</>}
+                  </p>
+                  {r.note && <p dir="auto">{r.note}</p>}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+        {d.tags.length > 0 && (
+          <nav class="chips article-tags" aria-label={t.tags}>
+            {d.tags.map((tag) => (
+              <a
+                class="chip"
+                href={localePath(
+                  lang,
+                  `tags/${encodeURIComponent(tagSlug(tag))}/`,
+                )}
+              >
+                # {tag}
+              </a>
+            ))}
+          </nav>
+        )}
+        <div class="share-block">
+          <span>{t.share}</span>
+          <div>
+            <button
+              hidden
+              class="copy-button"
+              data-url={canonical}
+              data-success={t.copied}
+              data-error={t.copyError}
+            >
+              <Icon name="copy" size={16} />
+              {t.copy}
+            </button>
+            <a
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}`}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(`${d.title} ${canonical}`)}`}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              WhatsApp
+            </a>
+            <a
+              href={`mailto:?subject=${encodeURIComponent(d.title)}&body=${encodeURIComponent(canonical)}`}
+            >
+              Email
+            </a>
+          </div>
+          <p class="copy-status" role="status"></p>
+        </div>
+        <a class="text-link back-link" href={localePath(lang, 'articles/')}>
+          {t.back}
+        </a>
+      </div>
+    </div>
+  </article>
+  {related.length > 0 && (
+    <section class="related-section">
+      <div class="section-heading">
+        <h2>{t.related}</h2>
+      </div>
+      <div class="related-grid">
+        {related.map((a) => (
+          <ArticleCard article={a} />
+        ))}
+      </div>
+    </section>
+  )}
+  <script>
+    const copy = document.querySelector<HTMLButtonElement>('.copy-button');
+    if (copy) {
+      copy.hidden = false;
+      copy.addEventListener('click', async () => {
+        const status = document.querySelector('.copy-status');
+        try {
+          await navigator.clipboard.writeText(
+            copy.dataset.url ?? location.href,
+          );
+          if (status) status.textContent = copy.dataset.success ?? '';
+        } catch {
+          if (status) status.textContent = copy.dataset.error ?? '';
+        }
+      });
+    }
+  </script>
+</Base>

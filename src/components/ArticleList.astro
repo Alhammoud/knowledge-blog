@@ -1,0 +1,21 @@
+---
+import ArticleCard from './ArticleCard.astro';
+import EmptyState from './EmptyState.astro';
+import type { Article } from '../lib/articles';
+import type { Locale } from '../lib/site';
+interface Props {
+  articles: Article[];
+  lang: Locale;
+}
+const { articles, lang } = Astro.props;
+---
+
+{articles.length ? (
+  <div class="article-list">
+    {articles.map((article, index) => (
+      <ArticleCard article={article} index={index} />
+    ))}
+  </div>
+) : (
+  <EmptyState lang={lang} />
+)}

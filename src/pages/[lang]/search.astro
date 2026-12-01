@@ -1,0 +1,169 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import {
+  locales,
+  localePath,
+  ui,
+  categoryNames,
+  type Locale,
+  type Category,
+} from '../../lib/site';
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Locale,
+  t = ui[lang];
+---
+
+<Base
+  lang={lang}
+  title={t.search}
+  description={t.searchDescription}
+  noindex
+  alternatives={Object.fromEntries(
+    locales.map((l) => [l, localePath(l, 'search/')]),
+  )}
+>
+  <header class="page-heading">
+    <p class="eyebrow">{t.archive}</p>
+    <h1>{t.search}</h1>
+    <p>{t.searchDescription}</p>
+  </header>
+  <section
+    class="search-section"
+    data-search
+    data-endpoint={localePath(lang, 'search.json')}
+    data-hint={t.searchHint}
+    data-none={t.searchNone}
+    data-error={t.searchError}
+    data-results={t.results}
+    data-loading={t.loading}
+    data-minutes={t.min}
+  >
+    <form class="search-form" role="search">
+      <div class="search-input-group">
+        <label for="query">{t.searchLabel}</label>
+        <div class="search-input-wrap">
+          <Icon name="search" />
+          <input
+            id="query"
+            name="q"
+            type="search"
+            maxlength="200"
+            placeholder={t.searchPlaceholder}
+            autocomplete="off"
+          />
+        </div>
+      </div>
+      <div class="search-category">
+        <label for="category">{t.categories}</label>
+        <select id="category" name="category">
+          <option value="">{t.allCategories}</option>
+          {(Object.keys(categoryNames) as Category[]).map((category) => (
+            <option value={category}>{categoryNames[category][lang]}</option>
+          ))}
+        </select>
+      </div>
+      <button class="button" type="submit">
+        {t.search}
+      </button>
+    </form>
+    <p
+      id="search-status"
+      class="search-status"
+      role="status"
+      aria-live="polite"
+    >
+      {t.searchHint}
+    </p>
+    <div id="search-results" class="search-results"></div>
+    <noscript>
+      <p>{t.noScript}</p>
+      <a href={localePath(lang, 'articles/')}>{t.archive}</a>
+    </noscript>
+  </section>
+  <script>
+    import { searchArticles, type SearchItem } from '../../lib/search';
+    const section = document.querySelector<HTMLElement>('[data-search]');
+    if (section) {
+      const form = section.querySelector<HTMLFormElement>('form')!;
+      const query = section.querySelector<HTMLInputElement>('#query')!;
+      const category = section.querySelector<HTMLSelectElement>('#category')!;
+      const status = section.querySelector<HTMLElement>('#search-status')!;
+      const results = section.querySelector<HTMLElement>('#search-results')!;
+      let items: SearchItem[] | null = null,
+        pending: Promise<SearchItem[]> | null = null,
+        revision = 0;
+      async function load() {
+        if (items) return items;
+        pending ??= fetch(section!.dataset.endpoint!)
+          .then((response) => {
+            if (!response.ok) throw new Error('Search index unavailable');
+            return response.json();
+          })
+          .then((data) => (items = data))
+          .finally(() => (pending = null));
+        return pending;
+      }
+      async function run() {
+        const current = ++revision;
+        const value = query.value.trim();
+        results.replaceChildren();
+        const url = new URL(location.href);
+        if (value) url.searchParams.set('q', value);
+        else url.searchParams.delete('q');
+        if (category.value) url.searchParams.set('category', category.value);
+        else url.searchParams.delete('category');
+        history.replaceState(null, '', url);
+        if (!value) {
+          status.textContent = section!.dataset.hint!;
+          return;
+        }
+        status.textContent = section!.dataset.loading!;
+        try {
+          const data = await load();
+          if (current !== revision) return;
+          const matches = searchArticles(data!, value, category.value);
+          status.textContent = matches.length
+            ? `${matches.length} ${section!.dataset.results}`
+            : section!.dataset.none!;
+          for (const item of matches) {
+            const article = document.createElement('article');
+            article.className = 'search-result';
+            const meta = document.createElement('p');
+            meta.className = 'eyebrow';
+            meta.textContent = `${item.categoryLabel} · ${item.minutes} ${section!.dataset.minutes}`;
+            const heading = document.createElement('h2'),
+              link = document.createElement('a');
+            link.href = item.url;
+            link.textContent = item.title;
+            heading.append(link);
+            const description = document.createElement('p');
+            description.textContent = item.description;
+            article.append(meta, heading, description);
+            results.append(article);
+          }
+        } catch {
+          if (current === revision)
+            status.textContent = section!.dataset.error!;
+        }
+      }
+      let timer: ReturnType<typeof setTimeout>;
+      query.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(run, 180);
+      });
+      category.addEventListener('change', run);
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        clearTimeout(timer);
+        run();
+      });
+      const params = new URLSearchParams(location.search);
+      query.value = (params.get('q') ?? '').slice(0, 200);
+      category.value = params.get('category') ?? '';
+      if (query.value) run();
+    }
+  </script>
+</Base>

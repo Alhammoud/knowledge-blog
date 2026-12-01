@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { locales, localePath, languageNames, ui } from '../lib/site';
+const t = ui.ar;
+---
+
+<Base lang="ar" title="404" noindex>
+  <section class="not-found">
+    <p class="eyebrow">404</p>
+    <h1>{t.notFound}</h1>
+    <p>{t.notFoundText}</p>
+    <nav class="chips">
+      {locales.map((lang) => (
+        <a class="chip" href={localePath(lang)} lang={lang}>
+          {languageNames[lang]}
+        </a>
+      ))}
+    </nav>
+  </section>
+</Base>
