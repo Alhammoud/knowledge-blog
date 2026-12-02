@@ -3,7 +3,8 @@ title: 'الذكاء الاصطناعي في الشركات الصغيرة وا�
 description: 'كيف تختبر شركة صغيرة سير عمل مدعومًا بالذكاء الاصطناعي؟ مثال من خدمة الصيانة في ألمانيا يوضح دور النموذج، وضوابط التنفيذ، وما ينبغي قياسه قبل التوسع.'
 lang: ar
 urlSlug: ai-workflows-for-smes
-status: draft
+status: published
+publishedAt: 2026-12-02
 category: science
 tags: [الذكاء الاصطناعي, أتمتة الأعمال, الشركات الصغيرة والمتوسطة]
 featured: false
