@@ -15,6 +15,10 @@ A missing or stale approval for a published article fails validation and the bui
 
 Approvals establish a repeatable editorial process, not cryptographic editor identity. Repository permissions and required reviews enforce who may change source and approvals. Imported MDX components and assets are outside the article hash and require separate code/editorial review.
 
+## Delegated article publication
+
+The owner controls the author registry on main. A numeric GitHub user ID binds a delegation to an account. Missing authorId resolves to the owner for legacy articles. Guest profiles are generated per language from eligible articles. A publish comment on the submission PR identifies the reviewed commit. The publisher reads a single regular Markdown blob as data and compares the main-branch author and previous bytes before proposing an atomic article and ledger commit. The private App opens a validation PR without a branch bypass. A newer main revision causes a rebuild against its ledger; a changed target requires fresh review. The verified Pages receipt is attached to the original PR.
+
 ## Routes
 
 | Route under the configured base                         | Purpose                                               |

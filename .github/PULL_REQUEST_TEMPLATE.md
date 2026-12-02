@@ -4,7 +4,7 @@ Describe the article or behavior being changed.
 
 ## Editorial review (when content changes)
 
-- [ ] The author explicitly approved publication of this exact version.
+- [ ] For a publishing PR, the owner or the registered self-publishing author approved the linked commit. For a submission PR, the article is a draft awaiting that decision.
 - [ ] Language, argument, references, quotations, and permissions were reviewed.
 - [ ] Claims distinguish evidence, interpretation, and personal opinion.
 - [ ] Each translation was reviewed independently; translationKey is accurate.

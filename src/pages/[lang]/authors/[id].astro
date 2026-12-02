@@ -1,0 +1,56 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ArticleList from '../../../components/ArticleList.astro';
+import { getArticles, draftPreview } from '../../../lib/articles';
+import { getAuthor, ownerId, authorPath } from '../../../lib/authors';
+import { locales, ui, type Locale } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return locales.flatMap((lang) => {
+    const ids = new Set(
+      articles.filter((a) => a.data.lang === lang).map((a) => a.data.authorId),
+    );
+    return [...ids]
+      .filter((id): id is string => !!id && id !== ownerId)
+      .map((id) => ({
+        params: { lang, id },
+        props: { articles: articles.filter((a) => a.data.authorId === id) },
+      }));
+  });
+}
+const { articles } = Astro.props;
+const lang = Astro.params.lang as Locale;
+const author = getAuthor(Astro.params.id);
+const name = author.name[lang];
+const alternatives = Object.fromEntries(
+  articles.map((a) => [a.data.lang, authorPath(a.data.lang, author.id)]),
+);
+---
+
+<Base
+  lang={lang}
+  title={name}
+  authorName={name}
+  description={name}
+  alternatives={alternatives}
+  noindex={draftPreview}
+  structuredData={{
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: { '@type': 'Person', name },
+  }}
+>
+  <header class="page-heading">
+    <h1>
+      <bdi>{name}</bdi>
+    </h1>
+  </header>
+  <section class="writing-section">
+    <h2>{ui[lang].authorArticles}</h2>
+    <ArticleList
+      lang={lang}
+      articles={articles.filter((a) => a.data.lang === lang)}
+    />
+  </section>
+</Base>

@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
+import { sep } from 'node:path';
 const root = resolve(process.env.TEST_DIST || 'dist');
 const base = (process.env.BASE_PATH ?? '/knowledge-blog').replace(/\/$/, '');
 const mime = {
@@ -21,7 +22,7 @@ createServer(async (req, res) => {
     if (base && pathname !== base && !pathname.startsWith(base + '/'))
       throw new Error('Outside base');
     let target = resolve(root, '.' + (pathname.slice(base.length) || '/'));
-    if (!target.startsWith(root + '/') && target !== root)
+    if (!target.startsWith(root + sep) && target !== root)
       throw new Error('Outside root');
     if ((await stat(target)).isDirectory()) target += '/index.html';
     res.setHeader(

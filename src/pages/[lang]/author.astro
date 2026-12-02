@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { ownerId } from '../../lib/authors';
 import ArticleList from '../../components/ArticleList.astro';
 import { getArticles, draftPreview } from '../../lib/articles';
 import { locales, localePath, ui, site, type Locale } from '../../lib/site';
@@ -8,7 +9,9 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Locale,
   t = ui[lang],
-  articles = await getArticles(lang);
+  articles = (await getArticles(lang)).filter(
+    (a) => (a.data.authorId ?? ownerId) === ownerId,
+  );
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',

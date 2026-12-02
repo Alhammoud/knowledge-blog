@@ -12,6 +12,16 @@ The deployment workflow builds only `main`. Pull requests validate without publi
 
 Workflow files cannot themselves enable Pages or configure branch/environment protection. Those are repository administration settings. If Pages has not been enabled, `configure-pages` or deployment will fail; configure it and rerun the workflow. GitHub app access may permit source/PR writes but not workflow files or administration, depending on installation permissions.
 
+## Editorial publisher
+
+Configure a separate public test repository first. Set its Pages source to GitHub Actions, set SITE_URL to its Pages origin and BASE_PATH to its repository path. Use generated fixtures there. Register its owner in place of the production owner's numeric ID and add the test writer to the registry. Confirm publication and the public receipt from that writer's fork before enabling production.
+
+1. In GitHub developer settings create a private GitHub App, disable webhooks, and install it only on the intended repositories. Grant repository Contents and Pull requests read/write, Actions and Checks read. Keep administration and branch bypass outside its permissions. Enable squash merges. Keep writers on forks without repository write access.
+2. Create the Actions environment **editorial-publisher** restricted to the main branch. Store the App client ID as the environment variable **PUBLISHER_CLIENT_ID** and the PEM as its environment secret **PUBLISHER_PRIVATE_KEY**. Generate the private key in the App settings and upload it directly to the GitHub secret. Keep it out of chats, commits and logs.
+3. Apply the repository's `.github/main-ruleset.json` through Settings → Rules → Rulesets → Import, or create it once using `gh api --method POST repos/OWNER/REPO/rulesets --input .github/main-ruleset.json`. This requires a PR, a branch up to date with main and the **Validate site** check from GitHub Actions. Keep the bypass list empty. Keep the owner and publisher App as the only actors with repository write access. The workflow rechecks these required rules before merging.
+4. In a separate owner-reviewed change to `editorial/authors.json`, add a stable lowercase id, the numeric ID returned by `gh api users/LOGIN --jq .id`, a name for ar/en/de, and selfPublish. Set selfPublish to false to revoke publishing while preserving the byline. Only share the project instructions with writers, never the App key.
+5. In staging, try a stale SHA, a revoked delegation, attribution to another author, and concurrent requests for different articles. Confirm that only the reviewed article is deployed and that retrying returns the existing publication. Then install/configure the same workflow on production. To pause automation disable **Publish reviewed article** in Actions.
+
 ## Custom domain or another static host
 
 Set `SITE_URL` to the origin (`https://blog.example.com`) and `BASE_PATH=/`. On GitHub, use repository Actions variables. Configure the domain and DNS in Pages; a custom domain is optional and its registration is not included. Use `/`, rather than an empty Actions variable, to override the default project base.

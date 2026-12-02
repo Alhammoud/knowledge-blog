@@ -37,7 +37,11 @@ try {
     'package.json',
   ])
     cpSync(join(source, file), join(dir, file), { recursive: true });
-  symlinkSync(join(source, 'node_modules'), join(dir, 'node_modules'), 'dir');
+  symlinkSync(
+    join(source, 'node_modules'),
+    join(dir, 'node_modules'),
+    process.platform === 'win32' ? 'junction' : 'dir',
+  );
   // Keep the fixture build independent of all real articles and approvals.
   // The actual repository is validated separately by npm run validate.
   const contentRoot = join(dir, 'src/content/articles');
@@ -48,6 +52,15 @@ try {
     'en/learning-to-question.md',
     'de/learning-to-question.md',
   ];
+  const authorFile = join(dir, 'editorial/authors.json');
+  const authors = JSON.parse(readFileSync(authorFile, 'utf8'));
+  authors.push({
+    id: 'fixture-writer',
+    githubId: 42,
+    selfPublish: true,
+    name: { ar: 'كاتب تجريبي', de: 'Testautor', en: 'Fixture Writer' },
+  });
+  writeFileSync(authorFile, JSON.stringify(authors));
   const ledger = {};
   for (const file of fixtures) {
     const key = `src/content/articles/${file}`;
@@ -59,6 +72,7 @@ try {
     );
     const parsed = matter(input);
     // Synthetic approvals are limited to dedicated test fixtures.
+    if (file.startsWith('en/')) parsed.data.authorId = 'fixture-writer';
     parsed.data.status = 'published';
     parsed.data.publishedAt = '2026-01-01';
     const raw = matter.stringify(parsed.content, parsed.data);

@@ -33,34 +33,11 @@ The local preview has a draft banner and `noindex`. Public search and RSS still 
 - Language-specific RSS, canonical URLs, hreflang, JSON-LD, social cards, sitemap, robots, sharing.
 - Draft-by-default publishing, exact-content approval records, future-date exclusion, and GitHub Actions validation/deployment.
 
-## Publish after review
+## Publish from ChatGPT
 
-```sh
-npm run new:article -- ar my-essay "عنوان المقال"
-```
+Use **جهّز المقال** to check sources and prepare a Markdown draft with a permanent review link. **انشر** authorizes that reviewed commit through the connected GitHub account. The owner can approve all writing. A registered self-publishing guest can independently publish their own articles from a fork. The public GitHub draft is visible before the website is updated.
 
-Write and review `src/content/articles/ar/my-essay.md`. **Only after explicit editorial approval**, set `status: published` and `publishedAt`, then:
-
-```sh
-npx prettier --write --ignore-path .gitignore src/content/articles/ar/my-essay.md
-npm run approve -- src/content/articles/ar/my-essay.md --editor Alhammoud --confirm
-npm run validate
-```
-
-`npm run format` intentionally excludes article files. Format an article explicitly **before** approval. Commit the article and `editorial/approvals.json` together through a reviewed pull request. Merging to `main` runs validation and automatically deploys the eligible static content once Pages is configured. A stale or missing approval blocks the build rather than exposing unfinished text.
-
-**Read the [English publishing guide](docs/PUBLISHING.md) or [دليل النشر بالعربية](docs/PUBLISHING.ar.md).** They include a ready-to-use ChatGPT prompt and exact metadata examples.
-
-## One-time GitHub setup
-
-1. In **Settings → Pages → Build and deployment**, choose **GitHub Actions**.
-2. In **Settings → Rules → Rulesets**, protect `main`: require pull requests, the **Validate site** check, and review of changes. For collaborators, enable required code-owner review and dismiss stale approvals. A solo owner cannot approve their own PR; see the publishing guide for the solo-owner workflow.
-3. In **Settings → Environments → github-pages**, restrict deployment branches to `main`. Optionally require the owner to approve deployments for an additional release gate.
-4. Merge the implementation PR when ready. If a deployment ran before Pages was enabled, rerun **Deploy GitHub Pages** on `main` from Actions.
-
-Configured URL after successful deployment: **https://alhammoud.github.io/knowledge-blog/ar/**. This is a target URL, not a claim that hosting is already active. The GitHub connector can manage files and PRs but does not expose Pages/ruleset/environment administration.
-
-GitHub Pages is free for this public repository. Draft source files in a public GitHub repository are publicly readable even though the generated site excludes them. Keep confidential drafts outside the repository until you intend to share their source.
+The [Arabic guide and project instructions](docs/PUBLISHING.ar.md) and [English publishing guide](docs/PUBLISHING.md) cover both commands, read-only connections, and author onboarding. For first-time activation, follow the [publisher setup](docs/DEPLOYMENT.md#editorial-publisher).
 
 ## Validation
 

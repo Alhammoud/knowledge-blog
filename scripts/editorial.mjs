@@ -5,8 +5,9 @@ import {
   mkdirSync,
   existsSync,
 } from 'node:fs';
-import { resolve, relative, dirname } from 'node:path';
+import { resolve, relative, dirname, isAbsolute, sep } from 'node:path';
 import matter from 'gray-matter';
+import { checkRegistry, parseArticle } from './publication.mjs';
 import {
   fingerprint,
   publicationError,
@@ -32,25 +33,38 @@ function key(file) {
 }
 function articlePath(input) {
   const file = resolve(input ?? '');
-  if (!file.startsWith(`${root}/`) || !/\.mdx?$/.test(file))
+  const local = relative(root, file);
+  if (
+    !local ||
+    local.split(sep)[0] === '..' ||
+    isAbsolute(local) ||
+    !/\.mdx?$/.test(file)
+  )
     throw new Error('Use an .md or .mdx file inside src/content/articles/.');
   return file;
 }
 const [command, ...args] = process.argv.slice(2);
 try {
   if (command === 'check') {
+    const authors = JSON.parse(readFileSync('editorial/authors.json', 'utf8'));
+    checkRegistry(authors);
     const routes = new Set(),
       translations = new Set(),
       tags = new Map();
     let count = 0;
     for (const file of files(root)) {
       const raw = readFileSync(file, 'utf8'),
-        { data } = matter(raw);
+        { data } = parseArticle(raw);
       if (
         !languages.includes(data.lang) ||
         !key(file).startsWith(`src/content/articles/${data.lang}/`)
       )
         throw new Error(`${key(file)}: language must match its folder.`);
+      if (
+        data.authorId !== undefined &&
+        !authors.some((a) => a.id === data.authorId)
+      )
+        throw new Error('Unknown author: ' + key(file));
       if (!['draft', 'published'].includes(data.status ?? 'draft'))
         throw new Error(`${key(file)}: invalid status.`);
       if (!/^[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*$/u.test(data.urlSlug ?? ''))
@@ -123,7 +137,7 @@ try {
         'After human review: npm run approve -- <file> --editor <github-login> --confirm',
       );
     const raw = readFileSync(file, 'utf8'),
-      { data } = matter(raw);
+      { data } = parseArticle(raw);
     if (
       data.status !== 'published' ||
       !Number.isFinite(new Date(data.publishedAt).getTime())

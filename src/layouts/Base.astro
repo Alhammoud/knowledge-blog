@@ -13,6 +13,7 @@ import Icon from '../components/Icon.astro';
 interface Props {
   lang: Locale;
   title?: string;
+  authorName?: string;
   description?: string;
   alternatives?: Partial<Record<Locale, string>>;
   noindex?: boolean;
@@ -71,7 +72,7 @@ const schema = structuredData ?? {
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="author" content={site.author[lang]} />
+    <meta name="author" content={Astro.props.authorName ?? site.author[lang]} />
     <meta name="theme-color" content="#f6f3eb" />
     <meta name="color-scheme" content="light dark" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}

@@ -1,0 +1,53 @@
+name: Publish reviewed article
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.event.issue.pull_request && startsWith(github.event.comment.body, '/publish ') && github.event.comment.user.type == 'User'
+    runs-on: ubuntu-latest
+    environment: editorial-publisher
+    timeout-minutes: 55
+    concurrency:
+      group: publish-article-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check publishing account
+        id: actor
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const { comment } = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH));
+          const authors = JSON.parse(fs.readFileSync('editorial/authors.json'));
+          const allowed = authors.some(a => a.githubId === comment.user.id && (a.id === 'alhammoud' || a.selfPublish));
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'allowed=' + allowed + '\n');
+          JS
+      - if: steps.actor.outputs.allowed == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+      - if: steps.actor.outputs.allowed == 'true'
+        run: npm ci
+      - if: steps.actor.outputs.allowed == 'true'
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+        with:
+          client-id: ${{ vars.PUBLISHER_CLIENT_ID }}
+          private-key: ${{ secrets.PUBLISHER_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-actions: read
+          permission-checks: read
+      - if: steps.actor.outputs.allowed == 'true'
+        run: node scripts/publish-request.mjs
+        env:
+          APP_TOKEN: ${{ steps.app.outputs.token }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://alhammoud.github.io' }}
+          BASE_PATH: ${{ vars.BASE_PATH || '/knowledge-blog' }}

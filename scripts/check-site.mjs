@@ -1,7 +1,8 @@
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, join, relative } from 'node:path';
+import { sep } from 'node:path';
 import { load } from 'cheerio';
-import matter from 'gray-matter';
+import { parseArticle } from './publication.mjs';
 import { isPublic } from './editorial-core.mjs';
 const dist = resolve(process.env.TEST_DIST || 'dist');
 const origin = process.env.SITE_URL || 'https://alhammoud.github.io';
@@ -19,14 +20,19 @@ function localFile(url) {
   if (base && pathname !== base && !pathname.startsWith(base + '/'))
     return null;
   const p = resolve(dist, `.${pathname.slice(base.length) || '/'}`);
-  if (!p.startsWith(dist + '/') && p !== dist) return null;
+  if (!p.startsWith(dist + sep) && p !== dist) return null;
   if (existsSync(p) && statSync(p).isDirectory()) return join(p, 'index.html');
   return p;
 }
 for (const file of html) {
   const text = readFileSync(file, 'utf8'),
     $ = load(text);
-  const route = '/' + relative(dist, file).replace(/index\.html$/, '');
+  const route =
+    '/' +
+    relative(dist, file)
+      .split(sep)
+      .join('/')
+      .replace(/index\.html$/, '');
   if (!$('title').text()) errors.push(`${route}: missing title`);
   if ($('link[rel=canonical]').length !== 1)
     errors.push(`${route}: missing canonical`);
@@ -74,7 +80,7 @@ for (const source of files(resolve('src/content/articles')).filter((f) =>
   /\.mdx?$/.test(f),
 )) {
   const raw = readFileSync(source, 'utf8'),
-    { data } = matter(raw);
+    { data } = parseArticle(raw);
   const key = relative(process.cwd(), source).replaceAll('\\', '/');
   if (!isPublic(data, raw, ledger[key])) {
     const articleURL = `${base}/${data.lang}/articles/${encodeURIComponent(data.urlSlug)}/`;

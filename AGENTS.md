@@ -5,9 +5,10 @@ This is an Arabic-first Astro/TypeScript static publication with English and Ger
 ## Publishing boundary
 
 - All newly generated articles and translations MUST start as `status: draft`.
-- Never mark an article published, create an approval record, or run `npm run approve` without the owner's explicit editorial approval of that exact article version.
-- Approval of infrastructure changes is not approval of example articles.
-- Every edit to a published article invalidates its SHA-256 approval. Ask for editorial approval after presenting the revised text; do not silently regenerate its approval.
+- The owner may approve any exact version. A writer listed in editorial/authors.json with selfPublish enabled may approve their own exact Markdown article through the publication workflow. Use their authenticated numeric GitHub ID. Changes to the registry and reassignment of an existing article belong to the owner.
+- “جهّز المقال” prepares the selected article and sources as a draft. Return a commit-pinned review link and a short diff. “انشر” is explicit approval only when one final reviewed version is identified. Post /publish followed by that full commit SHA from the approving person's connected account. A read-only connection hands off one Markdown file.
+- Recheck material claims against the actual primary sources. Cite the supported clause, add used sources once in references, and resolve unsupported claims with the writer before review. Keep private review in chat until authorized to upload.
+- Every change to a published article or its references requires renewed review. Infrastructure work does not approve any article.
 - Do not weaken the gate in `scripts/editorial-core.mjs`, the public collection filter, or CI to get a draft published.
 - MDX is executable code. Only trusted, reviewed components/imports may be used. Prefer Markdown for ChatGPT-generated articles.
 - Never put drafts, private source documents, or unpublished media in `public/`; that directory is copied verbatim to the website.

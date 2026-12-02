@@ -1,5 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import authors from '../editorial/authors.json';
 import { z } from 'astro/zod';
 const slug = z.string().regex(/^[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*$/u);
 const httpUrl = z
@@ -13,6 +14,13 @@ const articles = defineCollection({
   }),
   schema: z
     .object({
+      authorId: z
+        .string()
+        .refine(
+          (id) => authors.some((author) => author.id === id),
+          'Unknown authorId',
+        )
+        .optional(),
       title: z.string().min(3).max(180),
       description: z.string().min(20).max(320),
       lang: z.enum(['ar', 'en', 'de']),
