@@ -18,5 +18,10 @@
     "sha256": "094cd96af12638e822e2905829fe31d72f42db8a5b795ac04f4f3de1927f28f6",
     "editor": "Alhammoud",
     "approvedAt": "2026-12-02T13:19:44.695Z"
+  },
+  "src/content/articles/ar/ai-workflows-for-smes.md": {
+    "sha256": "3f78d785952384a959a360ddeb76f96bad18b445797093e70d3c9e013e897160",
+    "editor": "Alhammoud",
+    "approvedAt": "2026-12-02T14:28:26Z"
   }
 }
