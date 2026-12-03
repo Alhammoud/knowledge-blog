@@ -6,8 +6,7 @@
 
 _**User (2026-12-02 20:53:11Z)**_
 
-استكشف المشروع الكامل وأعد صياغة الكلام التالي بطريقة احترافية قبل أن تقوم بعمل أي شيء:  حيث أريد التالي: أريد تعديل كل القواعد التي لها علاقة بطريقة النشر من محادثة ChatGPT من الموبايل أو من المتصفح على حساب الشات جي بي تي. حيث أريد طريقة العمل. أنا أعمل كالتالي: لدي مشروع، بروجيكت، أو لدي مقال جاهز مكتوب على محادثة ChatGPT، وأريد أن أنشره على الموقع الموجود، المشروع للعام، public. أريد عمل workflow سهل وطريقة عمله سهلة ويمكن أحتاج أحيانًا إلى إشراك أحد آخر في المشروع عن طريق حسابه، هو أنا الشخص من ChatGPT والكونكتر تبعه، الجيت هاب تبعه. وحسابه على جيت هب لنشر مقالات له على الموقع نفسه. لذلك أريد خطة لعمل ذلك. أريد أيضًا تحسين طريقة عرض النصوص للمقالات على الموقع في كل الأجهزة، على الموبايل والكمبيوتر والديسكتوب وكجميع أحجام الشاشات، وأريد تنسيق النص بطريقة يكون فيها النص مضبوط بشكل سهل ومضبوط بطريقة صحيحة وجميلة للقراءة. وأريد تعليمات بسيطة إضافتها إلى أي مشروع أو بروجيكت على ChatGPT، بحيث أستطيع استخدام الكونكتور أو البلوغ إن الخاص بجيت هب لنشر المقال مباشرة عن طريق أمر معين أو كلمة أو كلمتان لنشر المقال مباشرة. عملية التحرير أريد أن تكون أكثر سلاسة. وأقل تكلفة في استخدام التوكن الخاصة بحساب الشات جي بي تي. عملية التحقق من المصادر والأدلة والبراهين في المقالة أريد أن تكون خلال عملية النشر مباشرة. إذا كان هناك إضافة لبعض المراجع والإثباتات والاستدلالات الموجودة في المقالة، كتابتها فورًا في نهاية المقالة.
-
+استكشف المشروع الكامل وأعد صياغة الكلام التالي بطريقة احترافية قبل أن تقوم بعمل أي شيء: حيث أريد التالي: أريد تعديل كل القواعد التي لها علاقة بطريقة النشر من محادثة ChatGPT من الموبايل أو من المتصفح على حساب الشات جي بي تي. حيث أريد طريقة العمل. أنا أعمل كالتالي: لدي مشروع، بروجيكت، أو لدي مقال جاهز مكتوب على محادثة ChatGPT، وأريد أن أنشره على الموقع الموجود، المشروع للعام، public. أريد عمل workflow سهل وطريقة عمله سهلة ويمكن أحتاج أحيانًا إلى إشراك أحد آخر في المشروع عن طريق حسابه، هو أنا الشخص من ChatGPT والكونكتر تبعه، الجيت هاب تبعه. وحسابه على جيت هب لنشر مقالات له على الموقع نفسه. لذلك أريد خطة لعمل ذلك. أريد أيضًا تحسين طريقة عرض النصوص للمقالات على الموقع في كل الأجهزة، على الموبايل والكمبيوتر والديسكتوب وكجميع أحجام الشاشات، وأريد تنسيق النص بطريقة يكون فيها النص مضبوط بشكل سهل ومضبوط بطريقة صحيحة وجميلة للقراءة. وأريد تعليمات بسيطة إضافتها إلى أي مشروع أو بروجيكت على ChatGPT، بحيث أستطيع استخدام الكونكتور أو البلوغ إن الخاص بجيت هب لنشر المقال مباشرة عن طريق أمر معين أو كلمة أو كلمتان لنشر المقال مباشرة. عملية التحرير أريد أن تكون أكثر سلاسة. وأقل تكلفة في استخدام التوكن الخاصة بحساب الشات جي بي تي. عملية التحقق من المصادر والأدلة والبراهين في المقالة أريد أن تكون خلال عملية النشر مباشرة. إذا كان هناك إضافة لبعض المراجع والإثباتات والاستدلالات الموجودة في المقالة، كتابتها فورًا في نهاية المقالة.
 
 ---
 
@@ -31,13 +30,15 @@ text(await Promise.allSettled([tools.exec_command({cmd:"rg --files --hidden -g '
 
 ```
 
-````
+```
+
 Script completed
 Wall time 2.6 seconds
 Output:
 
-[{"status":"fulfilled","value":{"chunk_id":"291b50","wall_time_seconds":2.2516939000000002,"exit_code":0,"original_token_count":630,"output":"tsconfig.json\nTHIRD_PARTY_NOTICES.md\ntests\\search.test.mjs\ntests\\fixtures\\articles\\en\\learning-to-question.md.fixture\ntests\\fixtures\\articles\\de\\learning-to-question.md.fixture\n.env.example\nplaywright.config.ts\npackage.json\npackage-lock.json\nLICENSE\nastro.config.mjs\nAGENTS.md\ntests\\fixtures\\articles\\ar\\notebook-margins.md.fixture\ntests\\fixtures\\articles\\ar\\learning-to-question.mdx.fixture\ntests\\editorial.test.mjs\neditorial\\approvals.json\n.vscode\\settings.json\ntests\\browser\\site.spec.ts\ndocs\\VALIDATION.md\ndocs\\PUBLISHING.md\ndocs\\PUBLISHING.ar.md\ndocs\\DEPLOYMENT.md\ndocs\\ARCHITECTURE.md\nREADME.md\npublic\\social-card.png\n.specstoryzohir\\cli\\config.toml\n.specstoryzohir\\.project.json\n.specstoryzohir\\.gitignore\n.prettierrc.json\n.prettierignore\nsrc\\styles\\global.css\n.nvmrc\n.gitignore\npublic\\font-licenses\\source-serif-4.txt\npublic\\font-licenses\\noto-sans-arabic.txt\npublic\\font-licenses\\inter.txt\npublic\\font-licenses\\amiri.txt\npublic\\favicon.svg\npublic\\.nojekyll\n.github\\workflows\\deploy.yml\n.github\\workflows\\ci.yml\n.github\\PULL_REQUEST_TEMPLATE.md\n.github\\dependabot.yml\n.github\\CODEOWNERS\n.gitattributes\nscripts\\test-integration.mjs\nscripts\\serve-test.mjs\nscripts\\preview-drafts.mjs\nscripts\\editorial.mjs\nscripts\\editorial-core.mjs\nscripts\\check-site.mjs\nsrc\\content\\articles\\en\\learning-to-question.md\nsrc\\pages\\[lang]\\tags\\[tag].astro\nsrc\\pages\\[lang]\\tags\\index.astro\nsrc\\pages\\[lang]\\search.json.ts\nsrc\\pages\\[lang]\\search.astro\nsrc\\pages\\[lang]\\rss.xml.ts\nsrc\\pages\\[lang]\\index.astro\nsrc\\content\\articles\\de\\learning-to-question.md\nsrc\\pages\\index.astro\nsrc\\pages\\404.astro\nsrc\\pages\\[lang]\\categories\\[category].astro\nsrc\\pages\\[lang]\\categories\\index.astro\nsrc\\pages\\[lang]\\author.astro\nsrc\\content\\articles\\ar\\وهم امتلاك الحقيقة المطلقة.md\nsrc\\content\\articles\\ar\\الخرافة والعقل والتنمية الحضارية.md\nsrc\\content\\articles\\ar\\notebook-margins.md\nsrc\\content\\articles\\ar\\mind-truth-and-survival.md\nsrc\\content\\articles\\ar\\learning-to-question.mdx\nsrc\\content\\articles\\ar\\gods-and-sacred-stories.md\nsrc\\content\\articles\\ar\\ai-workflows-for-smes.md\nsrc\\lib\\site.ts\nsrc\\lib\\search.ts\nsrc\\lib\\articles.ts\nsrc\\pages\\[lang]\\articles\\[slug].astro\nsrc\\pages\\[lang]\\articles\\index.astro\nsrc\\pages\\[lang]\\about.astro\nsrc\\pages\\robots.txt.ts\nsrc\\content.config.ts\nsrc\\components\\Orbit.astro\nsrc\\layouts\\Base.astro\nsrc\\components\\Icon.astro\nsrc\\components\\EmptyState.astro\nsrc\\components\\Callout.astro\nsrc\\components\\ArticleList.astro\nsrc\\components\\ArticleCard.astro\n"}},{"status":"fulfilled","value":{"chunk_id":"50cb87","wall_time_seconds":1.1266461,"exit_code":0,"original_token_count":3237,"output":"# Publishing guide\n\n## Editorial workflow\n\n1. Create a branch, e.g. `article/your-slug`.\n2. Create Markdown with `npm run new:article -- ar your-slug \"Title\"` or save a ChatGPT draft in the matching language folder.\n3. Keep `status: draft` throughout writing. Use `npm run dev:drafts` to review locally; never expose that development server publicly.\n4. Review the argument, wording, primary sources, quotation permissions, and any sensitive claims. Each translation needs its own review.\n5. Format the final file explicitly, for example `npx prettier --write --ignore-path .gitignore src/content/articles/ar/your-slug.md`. The general formatter intentionally excludes articles to protect existing approvals.\n6. After the owner explicitly approves the exact final text, set `status: published`, add `publishedAt`, and format that file again. Record approval:\n\n   ```sh\n   npm run approve -- src/content/articles/ar/your-slug.md --editor Alhammoud --confirm\n   ```\n\n7. Run `npm run validate`. Commit the article **and** `editorial/approvals.json` in the same PR.\n8. Review the PR diff, wait for **Validate site**, and merge into `main`. GitHub Actions deploys automatically when Pages is enabled.\n\nThe approval CLI is an explicit human-review acknowledgement, not an authentication service. Anyone with sufficient repository write access could edit the ledger or code. Enforce the trust boundary with repository permissions and protected branches. For a solo owner, use the deliberate approval command and manual PR merge; do not require a self-review GitHub cannot accept. When collaborators contribute, require owner code review, dismiss stale reviews, and restrict bypass permissions. An environment reviewer is an optional additional deployment approval.\n\nEdits to approved text, metadata, or references change its hash and **block the build** until reviewed again. To intentionally unpublish an article, change its status to draft 
+[{"status":"fulfilled","value":{"chunk_id":"291b50","wall_time_seconds":2.2516939000000002,"exit_code":0,"original_token_count":630,"output":"tsconfig.json\nTHIRD_PARTY_NOTICES.md\ntests\\search.test.mjs\ntests\\fixtures\\articles\\en\\learning-to-question.md.fixture\ntests\\fixtures\\articles\\de\\learning-to-question.md.fixture\n.env.example\nplaywright.config.ts\npackage.json\npackage-lock.json\nLICENSE\nastro.config.mjs\nAGENTS.md\ntests\\fixtures\\articles\\ar\\notebook-margins.md.fixture\ntests\\fixtures\\articles\\ar\\learning-to-question.mdx.fixture\ntests\\editorial.test.mjs\neditorial\\approvals.json\n.vscode\\settings.json\ntests\\browser\\site.spec.ts\ndocs\\VALIDATION.md\ndocs\\PUBLISHING.md\ndocs\\PUBLISHING.ar.md\ndocs\\DEPLOYMENT.md\ndocs\\ARCHITECTURE.md\nREADME.md\npublic\\social-card.png\n.specstoryzohir\\cli\\config.toml\n.specstoryzohir\\.project.json\n.specstoryzohir\\.gitignore\n.prettierrc.json\n.prettierignore\nsrc\\styles\\global.css\n.nvmrc\n.gitignore\npublic\\font-licenses\\source-serif-4.txt\npublic\\font-licenses\\noto-sans-arabic.txt\npublic\\font-licenses\\inter.txt\npublic\\font-licenses\\amiri.txt\npublic\\favicon.svg\npublic\\.nojekyll\n.github\\workflows\\deploy.yml\n.github\\workflows\\ci.yml\n.github\\PULL_REQUEST_TEMPLATE.md\n.github\\dependabot.yml\n.github\\CODEOWNERS\n.gitattributes\nscripts\\test-integration.mjs\nscripts\\serve-test.mjs\nscripts\\preview-drafts.mjs\nscripts\\editorial.mjs\nscripts\\editorial-core.mjs\nscripts\\check-site.mjs\nsrc\\content\\articles\\en\\learning-to-question.md\nsrc\\pages\\[lang]\\tags\\[tag].astro\nsrc\\pages\\[lang]\\tags\\index.astro\nsrc\\pages\\[lang]\\search.json.ts\nsrc\\pages\\[lang]\\search.astro\nsrc\\pages\\[lang]\\rss.xml.ts\nsrc\\pages\\[lang]\\index.astro\nsrc\\content\\articles\\de\\learning-to-question.md\nsrc\\pages\\index.astro\nsrc\\pages\\404.astro\nsrc\\pages\\[lang]\\categories\\[category].astro\nsrc\\pages\\[lang]\\categories\\index.astro\nsrc\\pages\\[lang]\\author.astro\nsrc\\content\\articles\\ar\\وهم امتلاك الحقيقة المطلقة.md\nsrc\\content\\articles\\ar\\الخرافة والعقل والتنمية الحضارية.md\nsrc\\content\\articles\\ar\\notebook-margins.md\nsrc\\content\\articles\\ar\\mind-truth-and-survival.md\nsrc\\content\\articles\\ar\\learning-to-question.mdx\nsrc\\content\\articles\\ar\\gods-and-sacred-stories.md\nsrc\\content\\articles\\ar\\ai-workflows-for-smes.md\nsrc\\lib\\site.ts\nsrc\\lib\\search.ts\nsrc\\lib\\articles.ts\nsrc\\pages\\[lang]\\articles\\[slug].astro\nsrc\\pages\\[lang]\\articles\\index.astro\nsrc\\pages\\[lang]\\about.astro\nsrc\\pages\\robots.txt.ts\nsrc\\content.config.ts\nsrc\\components\\Orbit.astro\nsrc\\layouts\\Base.astro\nsrc\\components\\Icon.astro\nsrc\\components\\EmptyState.astro\nsrc\\components\\Callout.astro\nsrc\\components\\ArticleList.astro\nsrc\\components\\ArticleCard.astro\n"}},{"status":"fulfilled","value":{"chunk_id":"50cb87","wall_time_seconds":1.1266461,"exit_code":0,"original_token_count":3237,"output":"# Publishing guide\n\n## Editorial workflow\n\n1. Create a branch, e.g. `article/your-slug`.\n2. Create Markdown with `npm run new:article -- ar your-slug \"Title\"` or save a ChatGPT draft in the matching language folder.\n3. Keep `status: draft` throughout writing. Use `npm run dev:drafts` to review locally; never expose that development server publicly.\n4. Review the argument, wording, primary sources, quotation permissions, and any sensitive claims. Each translation needs its own review.\n5. Format the final file explicitly, for example `npx prettier --write --ignore-path .gitignore src/content/articles/ar/your-slug.md`. The general formatter intentionally excludes articles to protect existing approvals.\n6. After the owner explicitly approves the exact final text, set `status: published`, add `publishedAt`, and format that file again. Record approval:\n\n `sh\n   npm run approve -- src/content/articles/ar/your-slug.md --editor Alhammoud --confirm\n   `\n\n7. Run `npm run validate`. Commit the article **and** `editorial/approvals.json` in the same PR.\n8. Review the PR diff, wait for **Validate site**, and merge into `main`. GitHub Actions deploys automatically when Pages is enabled.\n\nThe approval CLI is an explicit human-review acknowledgement, not an authentication service. Anyone with sufficient repository write access could edit the ledger or code. Enforce the trust boundary with repository permissions and protected branches. For a solo owner, use the deliberate approval command and manual PR merge; do not require a self-review GitHub cannot accept. When collaborators contribute, require owner code review, dismiss stale reviews, and restrict bypass permissions. An environment reviewer is an optional additional deployment approval.\n\nEdits to approved text, metadata, or references change its hash and **block the build** until reviewed again. To intentionally unpublish an article, change its status to draft
 … (output truncated)
+
 ````
 </details></tool-use>
 
@@ -65,7 +66,7 @@ Warning: truncated output (original token count: 15559)
 Total output lines: 2
 
 ["mcp__codex_apps__github_compare_commits","mcp__codex_apps__github_convert_pull_request_to_draft","mcp__codex_apps__github_create_branch","mcp__codex_apps__github_create_commit","mcp__codex_apps__github_create_file","mcp__codex_apps__github_create_pull_request","mcp__codex_apps__github_delete_file","mcp__codex_apps__github_dismiss_pull_request_review","mcp__codex_apps__github_fetch_commit","mcp__codex_apps__github_fetch_commit_workflow_runs","mcp__codex_apps__github_fetch_file","mcp__codex_apps__github_fetch_pr_file_patch","mcp__codex_apps__github_get_commit_combined_status","mcp__codex_apps__github_get_profile","mcp__codex_apps__github_list_pr_changed_filenames","mcp__codex_apps__github_list_pull_request_review_threads","mcp__codex_apps__github_list_pull_request_reviews","mcp__codex_apps__github_mark_pull_request_ready_for_review","mcp__codex_apps__github_merge_pull_request","mcp__codex_apps__github_remove_pull_request_reviewers","mcp__codex_apps__github_request_pull_request_reviewers","mcp__codex_apps__github_search_branches","mcp__codex_apps__github_search_commits","mcp__codex_apps__github_update_file","mcp__codex_apps__github_update_pull_request"]
-[{"status":"fulfilled","value":{"chunk_id":"dd3a98","wall_time_seconds":1.8192412999999998,"exit_code":0,"original_token_count":3419,"output":"---\nimport { render } from 'astro:content';\nimport Base from '../../../layouts/Base.astro';\nimport ArticleCard from '../../../components/ArticleCard.astro';\nimport Icon from '../../../components/Icon.astro';\nimport {\n  getArticles,\n  articlePath,\n  translations,\n  relatedArticles,\n  readingTime,\n  tagSlug,\n  draftPreview,\n  type Article,\n} from '../../../lib/articles';\nimport {\n  ui,\n  site,\n  localePath,\n  categoryNames,\n  formatDate,\n  languageNames,\n} from '../../../lib/site';\nexport async function getStaticPaths() {\n  return (await getArticles()).map((article) => ({\n    params: { lang: article.data.lang, slug: article.data.urlSlug },\n    props: { article },\n  }));\n}\ninterface Props {\n  article: Article;\n}\nconst { article } = Astro.props,\n  d = article.data,\n  lang = d.lang,\n  t = ui[lang];\nconst { Content, headings } = await render(article);\nconst all = await getArticles(),\n  linked = translations(article, all),\n  related = relatedArticles(article, all);\nconst alternatives = Object.fromEntries(\n  linked.map((a) => [a.data.lang, articlePath(a)]),\n);\nconst canonical = new URL(articlePath(article), Astro.site).href;\nconst toc = headings.filter((h) => h.depth === 2 || h.depth === 3);\nconst schema = {\n  '@context': 'https://schema.org',\n  '@type': 'BlogPosting',\n  headline: d.title,\n  description: d.description,\n  inLanguage: lang,\n  url: canonical,\n  mainEntityOfPage: canonical,\n  datePublished: d.publishedAt?.toISOString(),\n  dateModified: (d.updatedAt ?? d.publishedAt)?.toISOString(),\n  author: {\n    '@type': 'Person',\n    name: site.author[lang],\n    url: new URL(localePath(lang, 'author/'), Astro.site).href,\n  },\n  citation: d.references.map((r) => r.url),\n};\n---\n\n<Base\n  lang={lang}\n  title={d.title}\n  description={d.description}\n  alternatives={alternatives}\n  noindex={draftPreview}\n  type=\"article\"\n  publishedAt={d.publishedAt}\n  updatedAt={d.updatedAt}\n  structuredData={schema}\n>\n  <article class=\"article-page\">\n    {draftPreview && <p class=\"draft-banner\">{t.draft}</p>}\n    <header class=\"article-heading\">\n      <a class=\"eyebrow\" href={localePath(lang, `categories/${d.category}/`)}>\n        {categoryNames[d.category][lang]}\n      </a>\n      <h1>{d.title}</h1>\n      <p class=\"article-deck\">{d.description}</p>\n      <div class=\"article-meta\">\n        <a href={localePath(lang, 'author/')}>{site.author[lang]}</a>\n        <span>·</span>\n        {d.publishedAt && (\n          <time datetime={d.publishedAt.toISOString()}>\n            {formatDate(d.publishedAt, lang)}\n          </time>\n        )}\n        <span>·</span>\n        <span>\n          {readingTime(article)} {t.min}\n        </span>\n      </div>\n      {d.updatedAt && (\n        <p class=\"updated\">\n          {t.updated}:{' '}\n          <time datetime={d.updatedAt.toISOString()}>\n            {formatDate(d.updatedAt, lang)}\n          </time>\n        </p>\n      )}\n      {linked.length > 1 && (\n        <nav class=\"article-translations\" aria-label={t.translations}>\n          {linked.map((a) => (\n            <a\n              lang={a.data.lang}\n              href={articlePath(a)}\n              aria-current={a.id === article.id ? 'page' : undefined}\n            >\n              {languageNames[a.data.lang]}\n            </a>\n          ))}\n        </nav>\n      )}\n    </header>\n    <div class=\"reading-layout\">\n      <aside class=\"toc\">\n        <details open>\n          <summary>{t.toc}</summary>\n          <nav 
+[{"status":"fulfilled","value":{"chunk_id":"dd3a98","wall_time_seconds":1.8192412999999998,"exit_code":0,"original_token_count":3419,"output":"---\nimport { render } from 'astro:content';\nimport Base from '../../../layouts/Base.astro';\nimport ArticleCard from '../../../components/ArticleCard.astro';\nimport Icon from '../../../components/Icon.astro';\nimport {\n  getArticles,\n  articlePath,\n  translations,\n  relatedArticles,\n  readingTime,\n  tagSlug,\n  draftPreview,\n  type Article,\n} from '../../../lib/articles';\nimport {\n  ui,\n  site,\n  localePath,\n  categoryNames,\n  formatDate,\n  languageNames,\n} from '../../../lib/site';\nexport async function getStaticPaths() {\n  return (await getArticles()).map((article) => ({\n    params: { lang: article.data.lang, slug: article.data.urlSlug },\n    props: { article },\n  }));\n}\ninterface Props {\n  article: Article;\n}\nconst { article } = Astro.props,\n  d = article.data,\n  lang = d.lang,\n  t = ui[lang];\nconst { Content, headings } = await render(article);\nconst all = await getArticles(),\n  linked = translations(article, all),\n  related = relatedArticles(article, all);\nconst alternatives = Object.fromEntries(\n  linked.map((a) => [a.data.lang, articlePath(a)]),\n);\nconst canonical = new URL(articlePath(article), Astro.site).href;\nconst toc = headings.filter((h) => h.depth === 2 || h.depth === 3);\nconst schema = {\n  '@context': 'https://schema.org',\n  '@type': 'BlogPosting',\n  headline: d.title,\n  description: d.description,\n  inLanguage: lang,\n  url: canonical,\n  mainEntityOfPage: canonical,\n  datePublished: d.publishedAt?.toISOString(),\n  dateModified: (d.updatedAt ?? d.publishedAt)?.toISOString(),\n  author: {\n    '@type': 'Person',\n    name: site.author[lang],\n    url: new URL(localePath(lang, 'author/'), Astro.site).href,\n  },\n  citation: d.references.map((r) => r.url),\n};\n---\n\n<Base\n  lang={lang}\n  title={d.title}\n  description={d.description}\n  alternatives={alternatives}\n  noindex={draftPreview}\n  type=\"article\"\n  publishedAt={d.publishedAt}\n  updatedAt={d.updatedAt}\n  structuredData={schema}\n>\n  <article class=\"article-page\">\n    {draftPreview && <p class=\"draft-banner\">{t.draft}</p>}\n    <header class=\"article-heading\">\n      <a class=\"eyebrow\" href={localePath(lang, `categories/${d.category}/`)}>\n        {categoryNames[d.category][lang]}\n      </a>\n      <h1>{d.title}</h1>\n      <p class=\"article-deck\">{d.description}</p>\n      <div class=\"article-meta\">\n        <a href={localePath(lang, 'author/')}>{site.author[lang]}</a>\n        <span>·</span>\n        {d.publishedAt && (\n          <time datetime={d.publishedAt.toISOString()}>\n            {formatDate(d.publishedAt, lang)}\n          </time>\n        )}\n        <span>·</span>\n        <span>\n          {readingTime(article)} {t.min}\n        </span>\n      </div>\n      {d.updatedAt && (\n        <p class=\"updated\">\n          {t.updated}:{' '}\n          <time datetime={d.updatedAt.toISOString()}>\n            {formatDate(d.updatedAt, lang)}\n          </time>\n        </p>\n      )}\n      {linked.length > 1 && (\n        <nav class=\"article-translations\" aria-label={t.translations}>\n          {linked.map((a) => (\n            <a\n              lang={a.data.lang}\n              href={articlePath(a)}\n              aria-current={a.id === article.id ? 'page' : undefined}\n            >\n              {languageNames[a.data.lang]}\n            </a>\n          ))}\n        </nav>\n      )}\n    </header>\n    <div class=\"reading-layout\">\n      <aside class=\"toc\">\n        <details open>\n          <summary>{t.toc}</summary>\n          <nav
 … (output truncated)
 ```
 </details></tool-use>
@@ -152,9 +153,9 @@ _**Agent (gpt-6.2-astra 2026-12-02 20:55:10Z)**_
 
 الصق النص التالي في **إعدادات المشروع ← التعليمات**. يمكن استخدامه الآن لإعداد المسودات وفق المسار الحالي، ويظل صالحًا بعد تنفيذ التبسيط المقترح.
 
-> نعمل على `Alhammoud/knowledge-blog`. اتبع `AGENTS.md` ودليل النشر في المستودع.  
-> **«جهّز المقال»** تعني استخدام آخر مقال حددته في المحادثة. حافظ على أسلوب الكاتب. تحقّق من الادعاءات القابلة للفحص بمصادر أصلية تدعمها، واربط الإحالات بالمواضع المناسبة، وأضف المراجع المستخدمة إلى `references`. اعرض أي ادعاء مؤثر تعذر توثيقه. جهّز Markdown بحالة `draft`، وقدّم النسخة النهائية للمراجعة مع ملخص قصير للتغييرات.  
-> **«انشر»** من مالك الموقع تعني اعتماد النسخة النهائية المحددة التي عُرضت عليه. تحقّق من تطابق النسخة، ثم اتبع مسار الاعتماد والفحص والدمج، وأرسل رابط المقال بعد التحقق من ظهوره. إذا تغيّر النص أو المرجع، اعرض الفرق للاعتماد مجددًا. يقدّم الكاتب المساهم مقاله باسمه عبر طلب دمج.  
+> نعمل على `Alhammoud/knowledge-blog`. اتبع `AGENTS.md` ودليل النشر في المستودع.
+> **«جهّز المقال»** تعني استخدام آخر مقال حددته في المحادثة. حافظ على أسلوب الكاتب. تحقّق من الادعاءات القابلة للفحص بمصادر أصلية تدعمها، واربط الإحالات بالمواضع المناسبة، وأضف المراجع المستخدمة إلى `references`. اعرض أي ادعاء مؤثر تعذر توثيقه. جهّز Markdown بحالة `draft`، وقدّم النسخة النهائية للمراجعة مع ملخص قصير للتغييرات.
+> **«انشر»** من مالك الموقع تعني اعتماد النسخة النهائية المحددة التي عُرضت عليه. تحقّق من تطابق النسخة، ثم اتبع مسار الاعتماد والفحص والدمج، وأرسل رابط المقال بعد التحقق من ظهوره. إذا تغيّر النص أو المرجع، اعرض الفرق للاعتماد مجددًا. يقدّم الكاتب المساهم مقاله باسمه عبر طلب دمج.
 > إذا كانت المحادثة تتيح القراءة فقط، سلّم ملف Markdown النهائي الجاهز إلى المستخدم لنقله إلى Codex. اختصر الردود إلى ما تغيّر، وما يحتاج قرارًا، والرابط.
 
 اقتصرت هذه المرحلة على استكشاف المشروع والتحقق من إعداد الفرع وتشغيل فحص الاعتماد التحريري. الخطة أعلاه مقترحة للتنفيذ، ولم تتغير ملفات الموقع أو إعدادات GitHub، ولم يُنشر أي مقال.
@@ -346,6 +347,7 @@ text(await Promise.allSettled([tools.exec_command({cmd:"Get-Content -Raw -Encodi
 ```
 
 ````
+
 Script completed
 Wall time 1.2 seconds
 Output:
@@ -353,8 +355,9 @@ Output:
 Warning: truncated output (original token count: 20670)
 Total output lines: 1
 
-[{"status":"fulfilled","value":{"chunk_id":"577a88","wall_time_seconds":0.755823,"exit_code":0,"original_token_count":5378,"output":"# Publishing guide\n\n## Editorial workflow\n\n1. Create a branch, e.g. `article/your-slug`.\n2. Create Markdown with `npm run new:article -- ar your-slug \"Title\"` or save a ChatGPT draft in the matching language folder.\n3. Keep `status: draft` throughout writing. Use `npm run dev:drafts` to review locally; never expose that development server publicly.\n4. Review the argument, wording, primary sources, quotation permissions, and any sensitive claims. Each translation needs its own review.\n5. Format the final file explicitly, for example `npx prettier --write --ignore-path .gitignore src/content/articles/ar/your-slug.md`. The general formatter intentionally excludes articles to protect existing approvals.\n6. After the owner explicitly approves the exact final text, set `status: published`, add `publishedAt`, and format that file again. Record approval:\n\n   ```sh\n   npm run approve -- src/content/articles/ar/your-slug.md --editor Alhammoud --confirm\n   ```\n\n7. Run `npm run validate`. Commit the article **and** `editorial/approvals.json` in the same PR.\n8. Review the PR diff, wait for **Validate site**, and merge into `main`. GitHub Actions deploys automatically when Pages is enabled.\n\nThe approval CLI is an explicit human-review acknowledgement, not an authentication service. Anyone with sufficient repository write access could edit the ledger or code. Enforce the trust boundary with repository permissions and protected branches. For a solo owner, use the deliberate approval command and manual PR merge; do not require a self-review GitHub cannot accept. When collaborators contribute, require owner code review, dismiss stale reviews, and restrict bypass permissions. An environment reviewer is an optional additional deployment approval.\n\nEdits to approved text, metadata, or references change its hash and **block the build** until reviewed again. To intentionally unpublish an article, change its status to draft and merge that reviewed change; its URL disappears from the next build. Remove its old ledger record for clarity. This cannot remove cached copies or Git history.\n\n## Frontmatter\n\n```yaml\n---\ntitle: 'A precise title'\ndescription: 'An accurate summary between 20 and 320 characters.'\nlang: en\nurlSlug: a-precise-title\nstatus: draft\ncategory: philosophy\ntags: [knowledge, questions]\ntranslationKey: shared-essay-key\nfeatured: false\nreferences:\n  - id: source-one\n    title: 'Exact source title'\n    authors: 'Author names'\n    year: 2026\n    url: https://example.org/original-source\n    note: 'Study design, limitations, or why this source matters.'\n---\n```\n\nThe example source URL is a placeholder for documentation; replace it with a verified primary source. Optional fields: `translationKey`, `featured`, `references`, `publishedAt`, `updatedAt`. `status` defaults to draft. `publishedAt` is required for published articles. Dates should use `YYYY-MM-DD` (midnight UTC) or a full ISO timestamp with an explicit timezone. `updatedAt` cannot precede publication.\n\nSlugs contain Unicode letters/numbers separated by hyphens; keep them stable after publication. The CLI creates simple ASCII filenames for portability. Do not use the Astro-reserved `slug` frontmatter property; this project uses `urlSlug`. The language must match the directory. Duplicate URLs and duplicate language entries in a translation group fail validation.\n\nCategories: `philosophy`, `science`, `psychology`, `evolution`, `critical-thinking`, `human-behavior`, `reflections`. Display names are translated centrally. Tags may be Arabic, English, or German, and are local to each edition.\n\n## Remote editorial workflow (ChatGPT or another GitHub client)\n\nA client without a local Node.js runtime can create a draft branch and PR through GitHub. After the owner explicitly approves the exact article text, verify the reviewed revision, set publication metadata, and record the SHA-256 of the final UTF-8 bytes with CRLF normalized to LF, as in `fingerprint`. Commit the article and ledger atomically. Use GitHub Actions to validate the actual repository; do not claim to have run a local formatter or approval CLI when unavailable. Editorial changes require renewed approval.\n\nFor unattended merging of an explicitly approved PR, enable Allow auto-merge in repository settings and require the Validate site check and a pull request on `main`, without bypassing the required check. A solo owner should not require a self-review GitHub cannot accept. Enable auto-merge only for the specific approved PR; otherwise merge after confirming all checks passed. Check the Pages deployment run and the public URL before reporting successful publication.\n\nRepository administration may re
+[{"status":"fulfilled","value":{"chunk_id":"577a88","wall_time_seconds":0.755823,"exit_code":0,"original_token_count":5378,"output":"# Publishing guide\n\n## Editorial workflow\n\n1. Create a branch, e.g. `article/your-slug`.\n2. Create Markdown with `npm run new:article -- ar your-slug \"Title\"` or save a ChatGPT draft in the matching language folder.\n3. Keep `status: draft` throughout writing. Use `npm run dev:drafts` to review locally; never expose that development server publicly.\n4. Review the argument, wording, primary sources, quotation permissions, and any sensitive claims. Each translation needs its own review.\n5. Format the final file explicitly, for example `npx prettier --write --ignore-path .gitignore src/content/articles/ar/your-slug.md`. The general formatter intentionally excludes articles to protect existing approvals.\n6. After the owner explicitly approves the exact final text, set `status: published`, add `publishedAt`, and format that file again. Record approval:\n\n `sh\n   npm run approve -- src/content/articles/ar/your-slug.md --editor Alhammoud --confirm\n   `\n\n7. Run `npm run validate`. Commit the article **and** `editorial/approvals.json` in the same PR.\n8. Review the PR diff, wait for **Validate site**, and merge into `main`. GitHub Actions deploys automatically when Pages is enabled.\n\nThe approval CLI is an explicit human-review acknowledgement, not an authentication service. Anyone with sufficient repository write access could edit the ledger or code. Enforce the trust boundary with repository permissions and protected branches. For a solo owner, use the deliberate approval command and manual PR merge; do not require a self-review GitHub cannot accept. When collaborators contribute, require owner code review, dismiss stale reviews, and restrict bypass permissions. An environment reviewer is an optional additional deployment approval.\n\nEdits to approved text, metadata, or references change its hash and **block the build** until reviewed again. To intentionally unpublish an article, change its status to draft and merge that reviewed change; its URL disappears from the next build. Remove its old ledger record for clarity. This cannot remove cached copies or Git history.\n\n## Frontmatter\n\n`yaml\n---\ntitle: 'A precise title'\ndescription: 'An accurate summary between 20 and 320 characters.'\nlang: en\nurlSlug: a-precise-title\nstatus: draft\ncategory: philosophy\ntags: [knowledge, questions]\ntranslationKey: shared-essay-key\nfeatured: false\nreferences:\n  - id: source-one\n    title: 'Exact source title'\n    authors: 'Author names'\n    year: 2026\n    url: https://example.org/original-source\n    note: 'Study design, limitations, or why this source matters.'\n---\n`\n\nThe example source URL is a placeholder for documentation; replace it with a verified primary source. Optional fields: `translationKey`, `featured`, `references`, `publishedAt`, `updatedAt`. `status` defaults to draft. `publishedAt` is required for published articles. Dates should use `YYYY-MM-DD` (midnight UTC) or a full ISO timestamp with an explicit timezone. `updatedAt` cannot precede publication.\n\nSlugs contain Unicode letters/numbers separated by hyphens; keep them stable after publication. The CLI creates simple ASCII filenames for portability. Do not use the Astro-reserved `slug` frontmatter property; this project uses `urlSlug`. The language must match the directory. Duplicate URLs and duplicate language entries in a translation group fail validation.\n\nCategories: `philosophy`, `science`, `psychology`, `evolution`, `critical-thinking`, `human-behavior`, `reflections`. Display names are translated centrally. Tags may be Arabic, English, or German, and are local to each edition.\n\n## Remote editorial workflow (ChatGPT or another GitHub client)\n\nA client without a local Node.js runtime can create a draft branch and PR through GitHub. After the owner explicitly approves the exact article text, verify the reviewed revision, set publication metadata, and record the SHA-256 of the final UTF-8 bytes with CRLF normalized to LF, as in `fingerprint`. Commit the article and ledger atomically. Use GitHub Actions to validate the actual repository; do not claim to have run a local formatter or approval CLI when unavailable. Editorial changes require renewed approval.\n\nFor unattended merging of an explicitly approved PR, enable Allow auto-merge in repository settings and require the Validate site check and a pull request on `main`, without bypassing the required check. A solo owner should not require a self-review GitHub cannot accept. Enable auto-merge only for the specific approved PR; otherwise merge after confirming all checks passed. Check the Pages deployment run and the public URL before reporting successful publication.\n\nRepository administration may re
 … (output truncated)
+
 ````
 </details></tool-use>
 
@@ -817,7 +820,7 @@ docs/VALIDATION.md:9:| Unit tests                                        | 8 pas
 docs/VALIDATION.md:15:| Publication safety                                | Missing/stale approvals, future dates, and production draft-preview rejection exercised                                |
 docs/VALIDATION.md:21:Real sample articles remain drafts. Synthetic approvals exist only in the integration test's disposable copy and are deleted after the run. The public homepage intentionally shows a polished empty state until the owner approves real writing.
 docs/VALIDATION.md:27:The first deployment passed every build and browser check, then stopped at `configure-pages` with “Get Pages site failed” / “Not Found”. The workflow now explicitly grants the build job `pages: read`; the repository still needs Pages activated with GitHub Actions as its source. No article approval was added.
-docs/DEPLOYMENT.md:33:Future publication dates become eligible only during a subsequent build. The workflow has no timer; a manual run after the intended date 
+docs/DEPLOYMENT.md:33:Future publication dates become eligible only during a subsequent build. The workflow has no timer; a manual run after the intended date
 … (output truncated)
 ```
 </details></tool-use>
@@ -833,6 +836,7 @@ text((await tools.exec_command({cmd:"Get-ChildItem node_modules -Name | Where-Ob
 ```
 
 ````
+
 Script completed
 Wall time 0.8 seconds
 Output:
@@ -865,12 +869,12 @@ const getEngine = require('./engine');
 const defaults = require('./defaults');
 
 module.exports = function(language, str, options) {
-  const opts = defaults(options);
-  const engine = getEngine(language, opts);
-  if (typeof engine.parse !== 'function') {
-    throw new TypeError('expected "' + language + '.parse" to be a function');
-  }
-  return engine.parse(str, opts);
+const opts = defaults(options);
+const engine = getEngine(language, opts);
+if (typeof engine.parse !== 'function') {
+throw new TypeError('expected "' + language + '.parse" to be a function');
+}
+return engine.parse(str, opts);
 };
 
 'use strict';
@@ -879,22 +883,23 @@ const engines = require('./engines');
 const utils = require('./utils');
 
 module.exports = function(options) {
-  const opts = Object.assign({}, options);
+const opts = Object.assign({}, options);
 
-  // ensure that delimiters are an array
-  opts.delimiters = utils.arrayify(opts.delims || opts.delimiters || '---');
-  if (opts.delimiters.length === 1) {
-    opts.delimiters.push(opts.delimiters[0]);
-  }
+// ensure that delimiters are an array
+opts.delimiters = utils.arrayify(opts.delims || opts.delimiters || '---');
+if (opts.delimiters.length === 1) {
+opts.delimiters.push(opts.delimiters[0]);
+}
 
-  opts.language = (opts.language || opts.lang || 'yaml').toLowerCase();
-  opts.engines = Object.assign({}, engines, opts.parsers, opts.engines);
-  return opts;
+opts.language = (opts.language || opts.lang || 'yaml').toLowerCase();
+opts.engines = Object.assign({}, engines, opts.parsers, opts.engines);
+return opts;
 };
 
 1038:@media (max-width: 1000px) {
 1074:@media (max-width: 700px) {
 1448:@media (max-width: 700px) {
+
 # دفتر المعرفة · The Knowledge Notebook · Das Wissensheft
 
 An Arabic-first, independent personal knowledge blog for Zohir Alhammoud. Built with **Astro 7, TypeScript, Content Collections, Markdown, and MDX**, with static output suitable for GitHub Pages or any static host.
@@ -957,6 +962,7 @@ npm run validate
 
 Configured URL after successful deployment: **https://alhammoud.github.io/knowledge-blog/ar/**. This is a target URL, not a claim that hosting is already active. The GitHub connector can manage files and PRs bu
 … (output truncated)
+
 ````
 </details></tool-use>
 
@@ -1220,7 +1226,7 @@ export function authorPath(lang: Locale, id = ownerId) {
   return localePath(lang, id === ownerId ? 'author/' : `authors/${id}/`);
 }
 
-export { createCollectImagesPlugin as satteriCollectImagesPlugin, createHeadingIdsPlugin as satteriHeadingIdsPlugin, createImageMarkerPlugin as satteriImageMarkerPlugin, createHighlightPlugin as satteriHighlightPlugin, 
+export { createCollectImagesPlugin as satteriCollectImagesPlugin, createHeadingIdsPlugin as satteriHeadingIdsPlugin, createImageMarkerPlugin as satteriImageMarkerPlugin, createHighlightPlugin as satteriHighlightPlugin,
 /** @deprecated Renamed to `satteriHighlightPlugin` (it drives both Shiki and Prism). */
  createHighlightPlugin as satteriShikiPlugin, createHighlightFn as satteriCreateHighlightFn, collectHastText as satteriCollectHastText, createSatteriMarkdownProcessor } from "./satteri-processor.js";
 export { isSatteriProcessor, satteri } from "./processor.js";
@@ -1995,7 +2001,7 @@ Output:
               "line": 1,
               "column": 6
             },
-   
+
  package-lock.json                      |  4 +++-
  package.json                           |  4 +++-
  scripts/check-site.mjs                 |  9 +++++----
@@ -2250,11 +2256,13 @@ text(await tools.exec_command({cmd:"Get-Content -Encoding utf8 -Tail 10 \"$env:T
 ```
 
 ````
+
 Script completed
 Wall time 1.0 seconds
 Output:
 
-{"chunk_id":"d14d08","wall_time_seconds":0.5090449,"exit_code":0,"original_token_count":1114,"output":"Warning: truncated output (original token count: 1114)\nTotal output lines: 74\n\n\r\n22:13:59 [build] ✓ Completed in 4.66s.\r\n22:13:59 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`\r\n22:13:59 [build] 69 page(s) built in 5.61s\r\n22:13:59 [build] Complete!\r\n\r\n> knowledge-blog@1.0.0 test:site\r\n> node scripts/check-site.mjs\r\n\r\nStatic output passed: 69 HTML pages, internal links/assets/anchors, structured data, locale feeds/search, and unpublished-content exclusion.\r\n22:14:17   ├─ /en/tags/index.html (+3ms) \r\n22:14:17   ├─ /de/tags/index.html (+3ms) \r\n22:14:17   ├─ /ar/index.html (+10ms) \r\n22:14:17   ├─ /en/index.html (+4ms) \r\n22:14:17   ├─ /de/index.html (+11ms) \r\n22:14:17   ├─ /index.html (+6ms) \r\n22:14:17 ✓ Completed in 578ms.\r\n\r\n22:14:17 [build] ✓ Completed in 1.42s.\r\n22:14:17 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`\r\n22:14:17 [build] 59 page(s) built in 2.75s\r\n22:14:17 [build] Complete!\r\n\r\nStatic output passed: 59 HTML pages, internal links/assets/anchors, structured data, locale feeds/search, and unpublished-content exclusion.\r\n\r\n# Deployment and operations\n\nThe deployment workflow builds only `main`. Pull requests validate without publishing. `npm ci` uses the lockfile. Type/schema/editorial/unit/static checks and browser tests must pass before the production artifact is uploaded. The build job has read-only Pages access so `configure-pages` can retrieve site metadata. Only the deploy job receives `pages: write` and `id-token: write`. Actions are pinned by commit; Dependabot proposes updates.\n\n## GitHub Pages\n\n1. Enable GitHub Actions as the publishing source in repository Settings → Pages.\n2. Protect `main` with PRs and the `Validate site` status check. Review `AGENTS.md` and `CODEOWNERS` before accepting AI-generated content.\n3. Restrict the `github-pages` environment to `main`. A required deployment reviewer is optional.\n4. Merge reviewed changes to `main`, or run **Deploy GitHub Pages** manually on `main`.\n5. Check the workflow's deployment URL. The default expected Arabic URL is `https://alhammoud.github.io/knowledge-blog/ar/`.\n\nWorkflow files cannot themselves enable Pages or config…64 tokens truncated…files or administration, depending on installation permissions.\n\n## Custom domain or another static host\n\nSet `SITE_URL` to the origin (`https://blog.example.com`) and `BASE_PATH=/`. On GitHub, use repository Actions variables. Configure the domain and DNS in Pages; a custom domain is optional and its registration is not included. Use `/`, rather than an empty Actions variable, to override the default project base.\n\nFor other hosting:\n\n```sh\nSITE_URL=https://blog.example.com BASE_PATH=/ npm run validate\n```\n\nUpload `dist/`. Keep trailing-slash directory URLs enabled. Serve `404.html` as the error page. Set appropriate caching/security headers at the host if supported; GitHub Pages does not accept a generic `_headers` file. No runtime secrets are required.\n\n`robots.txt` is generated under the base. For a project site, crawlers fetch robots at the origin root, which is controlled by the account-level Pages site. Submit the full sitemap URL to search engines if desired, or add its location to the account-level root robots file. The article canonicals and sitemap already use the full project URL.\n\n## Recovery\n\nRevert the offending merged commit with a new PR; do not force-push shared history. A successful build deploys the resulting eligible content. An editorial mismatch should be resolved through review or by deliberately reverting the article to draft, never by bypassing validation.\n\nFuture publication dates become eligible only during a subsequent build. The workflow has no timer; a manual run after the intended date publishes already-approved content. Removing a URL does not erase cached copies or Git history.\n\r\ndiff --git a/package-lock.json b/package-lock.json\nindex 6a77cef..3440bac 100644\n--- a/package-lock.json\n+++ b/package-lock.json\n@@ -16,7 +16,9 @@\n         \"@fontsource/amiri\": \"5.3.0\",\n         \"@fontsource/noto-sans-arabic\": \"5.3.0\",\n         \"astro\": \"7.4.13\",\n-        \"gray-matter\": \"4.0.3\"\n+        \"gray-matter\": \"4.0.3\",\n+        \"satteri\": \"0.11.7\",\n+        \"yaml\": \"2.9.1\"\n       },\n       \"devDependencies\": {\n         \"@astrojs/check\": \"0.9.12\",\n"}
+{"chunk_id":"d14d08","wall_time_seconds":0.5090449,"exit_code":0,"original_token_count":1114,"output":"Warning: truncated output (original token count: 1114)\nTotal output lines: 74\n\n\r\n22:13:59 [build] ✓ Completed in 4.66s.\r\n22:13:59 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`\r\n22:13:59 [build] 69 page(s) built in 5.61s\r\n22:13:59 [build] Complete!\r\n\r\n> knowledge-blog@1.0.0 test:site\r\n> node scripts/check-site.mjs\r\n\r\nStatic output passed: 69 HTML pages, internal links/assets/anchors, structured data, locale feeds/search, and unpublished-content exclusion.\r\n22:14:17 ├─ /en/tags/index.html (+3ms) \r\n22:14:17 ├─ /de/tags/index.html (+3ms) \r\n22:14:17 ├─ /ar/index.html (+10ms) \r\n22:14:17 ├─ /en/index.html (+4ms) \r\n22:14:17 ├─ /de/index.html (+11ms) \r\n22:14:17 ├─ /index.html (+6ms) \r\n22:14:17 ✓ Completed in 578ms.\r\n\r\n22:14:17 [build] ✓ Completed in 1.42s.\r\n22:14:17 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`\r\n22:14:17 [build] 59 page(s) built in 2.75s\r\n22:14:17 [build] Complete!\r\n\r\nStatic output passed: 59 HTML pages, internal links/assets/anchors, structured data, locale feeds/search, and unpublished-content exclusion.\r\n\r\n# Deployment and operations\n\nThe deployment workflow builds only `main`. Pull requests validate without publishing. `npm ci` uses the lockfile. Type/schema/editorial/unit/static checks and browser tests must pass before the production artifact is uploaded. The build job has read-only Pages access so `configure-pages` can retrieve site metadata. Only the deploy job receives `pages: write` and `id-token: write`. Actions are pinned by commit; Dependabot proposes updates.\n\n## GitHub Pages\n\n1. Enable GitHub Actions as the publishing source in repository Settings → Pages.\n2. Protect `main` with PRs and the `Validate site` status check. Review `AGENTS.md` and `CODEOWNERS` before accepting AI-generated content.\n3. Restrict the `github-pages` environment to `main`. A required deployment reviewer is optional.\n4. Merge reviewed changes to `main`, or run **Deploy GitHub Pages** manually on `main`.\n5. Check the workflow's deployment URL. The default expected Arabic URL is `https://alhammoud.github.io/knowledge-blog/ar/`.\n\nWorkflow files cannot themselves enable Pages or config…64 tokens truncated…files or administration, depending on installation permissions.\n\n## Custom domain or another static host\n\nSet `SITE_URL` to the origin (`https://blog.example.com`) and `BASE_PATH=/`. On GitHub, use repository Actions variables. Configure the domain and DNS in Pages; a custom domain is optional and its registration is not included. Use `/`, rather than an empty Actions variable, to override the default project base.\n\nFor other hosting:\n\n`sh\nSITE_URL=https://blog.example.com BASE_PATH=/ npm run validate\n`\n\nUpload `dist/`. Keep trailing-slash directory URLs enabled. Serve `404.html` as the error page. Set appropriate caching/security headers at the host if supported; GitHub Pages does not accept a generic `_headers` file. No runtime secrets are required.\n\n`robots.txt` is generated under the base. For a project site, crawlers fetch robots at the origin root, which is controlled by the account-level Pages site. Submit the full sitemap URL to search engines if desired, or add its location to the account-level root robots file. The article canonicals and sitemap already use the full project URL.\n\n## Recovery\n\nRevert the offending merged commit with a new PR; do not force-push shared history. A successful build deploys the resulting eligible content. An editorial mismatch should be resolved through review or by deliberately reverting the article to draft, never by bypassing validation.\n\nFuture publication dates become eligible only during a subsequent build. The workflow has no timer; a manual run after the intended date publishes already-approved content. Removing a URL does not erase cached copies or Git history.\n\r\ndiff --git a/package-lock.json b/package-lock.json\nindex 6a77cef..3440bac 100644\n--- a/package-lock.json\n+++ b/package-lock.json\n@@ -16,7 +16,9 @@\n \"@fontsource/amiri\": \"5.3.0\",\n \"@fontsource/noto-sans-arabic\": \"5.3.0\",\n \"astro\": \"7.4.13\",\n- \"gray-matter\": \"4.0.3\"\n+ \"gray-matter\": \"4.0.3\",\n+ \"satteri\": \"0.11.7\",\n+ \"yaml\": \"2.9.1\"\n },\n \"devDependencies\": {\n \"@astrojs/check\": \"0.9.12\",\n"}
+
 ````
 </details></tool-use>
 
@@ -2374,13 +2382,13 @@ Output:
 Warning: truncated output (original token count: 1833)
 Total output lines: 155
 
-    [mobile] › tests\browser\site.spec.ts:5:3 › ar: homepage, accessibility, theme, and language navigation 
-    [mobile] › tests\browser\site.spec.ts:5:3 › en: homepage, accessibility, theme, and language navigation 
-    [mobile] › tests\browser\site.spec.ts:5:3 › de: homepage, accessibility, theme, and language navigation 
-    [mobile] › tests\browser\site.spec.ts:41:1 › keyboard skip link, search empty state, and malicious query handling 
+    [mobile] › tests\browser\site.spec.ts:5:3 › ar: homepage, accessibility, theme, and language navigation
+    [mobile] › tests\browser\site.spec.ts:5:3 › en: homepage, accessibility, theme, and language navigation
+    [mobile] › tests\browser\site.spec.ts:5:3 › de: homepage, accessibility, theme, and language navigation
+    [mobile] › tests\browser\site.spec.ts:41:1 › keyboard skip link, search empty state, and malicious query handling
     [mobile] › tests\browser\site.spec.ts:56:1 › search failure is recoverable ─────────────────────
     [mobile] › tests\browser\site.spec.ts:67:1 › reading navigation works without JavaScript ───────
-    [mobile] › tests\browser\site.spec.ts:76:1 › approved fixtures: MDX, translations, related articles, references, search, sharing 
+    [mobile] › tests\browser\site.spec.ts:76:1 › approved fixtures: MDX, translations, related articles, references, search, sharing
 [WebServer] (node:49384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
 (node:40080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
@@ -2512,7 +2520,7 @@ Script completed
 Wall time 0.8 seconds
 Output:
 
-Error: 
+Error:
     Error: browserType.launch: Executable doesn't exist at C:\Users\Zohir\AppData\Local\ms-playwright\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
     Error: browserType.launch: Executable doesn't exist at C:\Users\Zohir\AppData\Local\ms-playwright\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
     Error: browserType.launch: Executable doesn't exist at C:\Users\Zohir\AppData\Local\ms-playwright\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
@@ -2775,9 +2783,9 @@ export function preparePublication({
   };
 }
 
-22:15:59   ├─ /de/search/index.html (+4ms) 
-22:15:59   ├─ /ar/search.json (+5ms) 
-22:15:59   
+22:15:59   ├─ /de/search/index.html (+4ms)
+22:15:59   ├─ /ar/search.json (+5ms)
+22:15:59
 … (output truncated)
 ```
 </details></tool-use>
@@ -2816,7 +2824,7 @@ Total output lines: 64
     at node:internal/main/run_main_module:33:47
 
 Node.js v26.12.0
-101:Error: 
+101:Error:
 130:    …37 tokens truncated… not resolve to a Repository with the name 'Alhammoud/knowledge-blog-publishing-test'. (repository)
 {
   "name": "Reviewed main",
@@ -2881,7 +2889,7 @@ Output:
 Warning: truncated output (original token count: 1307)
 Total output lines: 65
 
-Error: 
+Error:
 Running 22 tests using 2 workers
 
   ok  2 [desktop] › tests\browser\reading.spec.ts:6:5 › article reading and attribution › de reflows at all reading widths and 200% text (2.6s)
@@ -2903,7 +2911,7 @@ Running 22 tests using 2 workers
   ok 17 [mobile…157 tokens truncated… approved fixtures: MDX, translations, related articles, references, search, sharing (3.0s)
 
 
-  1) [desktop] › tests\browser\reading.spec.ts:20:3 › article reading and attribution › guest article links to its own profile and stays off the owner list 
+  1) [desktop] › tests\browser\reading.spec.ts:20:3 › article reading and attribution › guest article links to its own profile and stays off the owner list
 
     Error: expect(locator).toContainText(expected) failed
 
@@ -2938,7 +2946,7 @@ Running 22 tests using 2 workers
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  2) [mobile] › tests\browser\reading.spec.ts:20:3 › article reading and attribution › guest article links to its own profile and stays off the owner list 
+  2) [mobile] › tests\browser\reading.spec.ts:20:3 › article reading and attribution › guest article links to its own profile and stays off the owner list
 
     Error: expect(locator).toContainText(expected) failed
 ```
@@ -3109,7 +3117,7 @@ Total output lines: 197
       }
       mergeSha = merge.result.sha;
     }
- 
+
 … (output truncated)
 ```
 </details></tool-use>
@@ -4212,3 +4220,4 @@ _**Agent (gpt-6.2-astra 2026-12-03 13:16:48Z)**_
 اجتاز تنسيق القراءة **٢٢ اختبار متصفح** بالعربية والإنجليزية والألمانية، شملت شاشات بعرض 320 إلى 1440 بكسل وتكبير النص إلى 200٪. ونُشرت بيئة الاختبار بنجاح على GitHub Pages. [موقع الاختبار](https://alhammoud.github.io/knowledge-blog-publishing-test/ar/)
 
 **المتبقي للتفعيل هو تجربة «انشر» من حساب كاتب مستقل باستخدام GitHub App الخاص بالنشر.** تحققت من أن بيئة الاختبار ما زالت تفتقد إعدادات التطبيق، وأن سجل الكتّاب يحتوي على حساب المالك وحده. لهذا بقي طلب الدمج مفتوحًا، ومقالات الموقع الحالي واعتماداتها محفوظة. [دليل التفعيل](https://github.com/Alhammoud/knowledge-blog/blob/feature/chat-editorial-publishing/docs/DEPLOYMENT.md#editorial-publisher)
+````
