@@ -23,5 +23,12 @@
     "sha256": "3f78d785952384a959a360ddeb76f96bad18b445797093e70d3c9e013e897160",
     "editor": "Alhammoud",
     "approvedAt": "2026-12-02T14:28:26Z"
+  },
+  "src/content/articles/ar/الديماغوجية.md": {
+    "sha256": "ecbbd9bc400f7d3189792e339b3d1f56d7f6ee0579933afc61a755592cfbdef5",
+    "editor": "Alhammoud",
+    "githubId": 45689826,
+    "reviewedCommit": "5f4af10be15c017a2a9dd53aab1ca14ddccb6572",
+    "approvedAt": "2026-12-04T23:23:56Z"
   }
 }
