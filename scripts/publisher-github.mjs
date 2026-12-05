@@ -157,7 +157,7 @@ export function repositoryApi(repo, token) {
     );
 }
 
-export async function mintInstallation(repo, clientId, key) {
+export async function mintInstallation(repo, clientId, key, mask) {
   const seconds = Math.floor(Date.now() / 1000);
   const encode = (value) =>
     Buffer.from(JSON.stringify(value)).toString('base64url');
@@ -208,8 +208,7 @@ export async function mintInstallation(repo, clientId, key) {
       'GitHub did not return a usable installation token.',
       'Inspect the App installation and rerun.',
     );
-  if (process.env.GITHUB_ACTIONS === 'true')
-    console.log('::add-mask::' + token);
+  mask?.(token);
   try {
     if (
       Object.entries(grants).some(
@@ -343,8 +342,8 @@ export async function preflight(api, main, env) {
     );
 }
 
-export function report(message) {
+export function report(message, env) {
   console.log(message);
-  if (process.env.GITHUB_STEP_SUMMARY)
-    appendFileSync(process.env.GITHUB_STEP_SUMMARY, message + '\n');
+  if (env.GITHUB_STEP_SUMMARY)
+    appendFileSync(env.GITHUB_STEP_SUMMARY, message + '\n');
 }

@@ -128,6 +128,7 @@ function ledgerText(ledger, path, prepared) {
 
 export async function runPublisher(env = process.env, wait = sleep) {
   const mode = env.PUBLISHER_MODE ?? 'publish';
+  const summarize = (message) => report(message, env);
   const repo = env.GITHUB_REPOSITORY;
   const runURL =
     'https://github.com/' + repo + '/actions/runs/' + env.GITHUB_RUN_ID;
@@ -179,14 +180,22 @@ export async function runPublisher(env = process.env, wait = sleep) {
         env.PUBLISHER_CLIENT_ID,
         env.PUBLISHER_PRIVATE_KEY,
       );
-      token = await mintInstallation(repo, env.PUBLISHER_CLIENT_ID, key);
+      token = await mintInstallation(
+        repo,
+        env.PUBLISHER_CLIENT_ID,
+        key,
+        (issued) => {
+          if (env.GITHUB_ACTIONS === 'true')
+            console.log('::add-mask::' + issued);
+        },
+      );
     }
     api = repositoryApi(repo, token ?? env.RECOVERY_TOKEN);
     const get = async (path) => (await api(path)).result;
     stage = 'Repository preflight';
     await preflight(api, initial, env);
     if (health) {
-      report(
+      summarize(
         'Publisher health check passed. Token scope, main rules, workflow/check availability, and Pages configuration verified.',
       );
       return;
@@ -346,7 +355,7 @@ export async function runPublisher(env = process.env, wait = sleep) {
             join(out, 'publication.patch'),
             git('diff', '--binary', 'HEAD', '--', path, ledgerPath),
           );
-          report(
+          summarize(
             'Recovery patch ready for owner review. Base `' +
               initial +
               '`, approved draft `' +
@@ -478,7 +487,7 @@ export async function runPublisher(env = process.env, wait = sleep) {
           );
 
         stage = 'Required CI';
-        report(
+        summarize(
           'Validating publication PR #' + pr.number + ' at `' + sha + '`.',
         );
         for (let attempt = 0; ; attempt++) {
@@ -544,14 +553,14 @@ export async function runPublisher(env = process.env, wait = sleep) {
       state =
         'Article and approval are on main. Public deployment has not been verified.';
       if (!verify && recovery) {
-        report(
+        summarize(
           'This revision is already on main. Run the recovery workflow in verify mode.',
         );
         return;
       }
       const url = await verifyPage({ get, wait, mergeSha, prepared, env });
       state = 'Article hash and public deployment verified.';
-      report(
+      summarize(
         'Published · ' + url + ' · SHA-256 `' + prepared.approval.sha256 + '`',
       );
       if (!recovery) {
@@ -589,12 +598,12 @@ export async function runPublisher(env = process.env, wait = sleep) {
       'Retry: Rerun the original request after correction if its approval and reviewed revision are still valid.',
       'Run: ' + runURL,
     ].join('\n\n');
-    report(message);
+    summarize(message);
     if (mode === 'publish' && token && api && number) {
       try {
         await api('issues/' + number + '/comments', 'POST', { body: message });
       } catch {
-        report(
+        summarize(
           'Could not write a PR comment. The diagnostic is in this run summary.',
         );
       }
