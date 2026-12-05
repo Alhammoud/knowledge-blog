@@ -3,6 +3,7 @@ import { markdownToMdast } from 'satteri';
 import { fingerprint } from './editorial-core.mjs';
 
 export const ownerId = 'alhammoud';
+export class PublicationValidationError extends Error {}
 
 export function checkRegistry(authors) {
   const keys = new Set(),
@@ -20,19 +21,25 @@ export function checkRegistry(authors) {
           typeof author.name?.[lang] !== 'string' || !author.name[lang].trim(),
       )
     )
-      throw new Error('Invalid or duplicate editorial author.');
+      throw new PublicationValidationError(
+        'Invalid or duplicate editorial author.',
+      );
     keys.add(author.id);
     accounts.add(author.githubId);
   }
-  if (!keys.has(ownerId)) throw new Error('Missing publication owner.');
+  if (!keys.has(ownerId))
+    throw new PublicationValidationError('Missing publication owner.');
 }
 
 export function parseArticle(raw) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*\r?\n([\s\S]*)$/.exec(raw);
-  if (!match) throw new Error('Use plain YAML frontmatter between --- lines.');
+  if (!match)
+    throw new PublicationValidationError(
+      'Use plain YAML frontmatter between --- lines.',
+    );
   const data = parse(match[1], { maxAliasCount: 0 });
   if (!data || typeof data !== 'object' || Array.isArray(data))
-    throw new Error('Invalid article metadata.');
+    throw new PublicationValidationError('Invalid article metadata.');
   return { data, body: match[2] };
 }
 
@@ -54,17 +61,19 @@ function checkMarkdown(body, references) {
       !/^(?:https:\/\/|\/(?!\/))/.test(url) ||
       /[\\\u0000-\u001f]/u.test(url)
     )
-      throw new Error('Use an HTTPS image or a site-root public asset.');
+      throw new PublicationValidationError(
+        'Use an HTTPS image or a site-root public asset.',
+      );
   }
   function visit(node) {
     if (node.type === 'html')
-      throw new Error('Use Markdown without inline HTML.');
+      throw new PublicationValidationError('Use Markdown without inline HTML.');
     if (node.type === 'image') checkImage(node.url);
     if (node.type === 'imageReference') imageRefs.push(node.identifier);
     if (node.url) {
       const url = new URL(node.url, 'https://example.invalid');
       if (!['https:', 'http:', 'mailto:'].includes(url.protocol))
-        throw new Error('Unsupported link protocol.');
+        throw new PublicationValidationError('Unsupported link protocol.');
     }
     if (node.type === 'definition') definitions.set(node.identifier, node.url);
     if (node.type === 'linkReference') used.push(node.identifier);
@@ -84,7 +93,7 @@ function checkMarkdown(body, references) {
     ids.size !== cited.size ||
     [...cited].some((id) => !ids.has(id))
   )
-    throw new Error(
+    throw new PublicationValidationError(
       'Each source needs one unique reference entry and a matching in-text citation.',
     );
 }
@@ -105,14 +114,16 @@ export function preparePublication({
       path,
     );
   if (!match || !/^[0-9a-f]{40}$/.test(revision))
-    throw new Error('Expected one Markdown article and a full review commit.');
+    throw new PublicationValidationError(
+      'Expected one Markdown article and a full review commit.',
+    );
   const { data, body } = parseArticle(raw);
   if (
     data.lang !== match[1] ||
     data.status !== 'draft' ||
     Object.keys(data).some((key) => !articleFields.has(key))
   )
-    throw new Error(
+    throw new PublicationValidationError(
       'Expected a draft in its language folder with supported metadata.',
     );
   const author = authors.find((a) => a.id === (data.authorId ?? ownerId));
@@ -122,15 +133,19 @@ export function preparePublication({
     !editor ||
     (editor.id !== ownerId && !(editor.id === author.id && editor.selfPublish))
   )
-    throw new Error('This GitHub account cannot approve this author.');
+    throw new PublicationValidationError(
+      'This GitHub account cannot approve this author.',
+    );
   const old = previous === null ? null : parseArticle(previous).data;
   if (old && editor.id !== ownerId && (old.authorId ?? ownerId) !== editor.id)
-    throw new Error('Only the owner can reassign an article.');
+    throw new PublicationValidationError(
+      'Only the owner can reassign an article.',
+    );
   if (
     old?.status === 'published' &&
     (data.urlSlug !== old.urlSlug || data.lang !== old.lang)
   )
-    throw new Error('Keep the published URL stable.');
+    throw new PublicationValidationError('Keep the published URL stable.');
   checkMarkdown(body, data.references ?? []);
   data.status = 'published';
   data.publishedAt = old?.status === 'published' ? old.publishedAt : now;

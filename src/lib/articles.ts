@@ -13,6 +13,13 @@ const ledger = approvals as Record<string, Approval>;
 const now = new Date();
 export const draftPreview =
   import.meta.env.DEV && import.meta.env.PREVIEW_DRAFTS === '1';
+function approvalFor(article: Article) {
+  const path = article.filePath?.replaceAll('\\', '/').replace(/^\.\//, '');
+  return path ? ledger[path] : undefined;
+}
+export function approvedArticleHash(article: Article) {
+  return draftPreview ? undefined : approvalFor(article)?.sha256;
+}
 export async function getArticles(
   lang?: Locale,
   publicOnly = false,
@@ -23,8 +30,7 @@ export async function getArticles(
     if (lang && article.data.lang !== lang) continue;
     if (!article.filePath) throw new Error(`Missing source for ${article.id}`);
     const raw = await readFile(article.filePath, 'utf8');
-    const record =
-      ledger[article.filePath.replaceAll('\\', '/').replace(/^\.\//, '')];
+    const record = approvalFor(article);
     if (draftPreview && !publicOnly) {
       selected.push(article);
       continue;

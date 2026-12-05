@@ -1,0 +1,53 @@
+name: Publisher Recovery
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Prepare a reviewed patch or verify its public deployment
+        type: choice
+        options: [prepare, verify]
+        required: true
+      submission_pr:
+        description: Original submission PR number
+        type: number
+        required: true
+      approval_comment:
+        description: Numeric ID of the owner's unedited /publish comment
+        type: number
+        required: true
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+  checks: read
+  pages: read
+jobs:
+  recovery:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - name: Prepare or verify owner-approved publication
+        run: node scripts/run-publisher.mjs
+        env:
+          PUBLISHER_MODE: recovery
+          RECOVERY_TOKEN: ${{ github.token }}
+          RECOVERY_OUTPUT: ${{ runner.temp }}/publisher-recovery
+          SITE_URL: ${{ vars.SITE_URL }}
+          BASE_PATH: ${{ vars.BASE_PATH }}
+      - name: Upload patch for owner review
+        if: inputs.operation == 'prepare'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: publisher-recovery
+          path: ${{ runner.temp }}/publisher-recovery/publication.patch
+          retention-days: 7
+          if-no-files-found: ignore
