@@ -14,6 +14,7 @@ interface Props {
   lang: Locale;
   title?: string;
   authorName?: string;
+  articleHash?: string;
   description?: string;
   alternatives?: Partial<Record<Locale, string>>;
   noindex?: boolean;
@@ -73,6 +74,15 @@ const schema = structuredData ?? {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={Astro.props.authorName ?? site.author[lang]} />
+    {Astro.props.articleHash && (
+      <meta name="article-sha256" content={Astro.props.articleHash} />
+    )}
+    {Astro.props.articleHash && import.meta.env.PUBLISHER_BUILD_SHA && (
+      <meta
+        name="publisher-build"
+        content={import.meta.env.PUBLISHER_BUILD_SHA}
+      />
+    )}
     <meta name="theme-color" content="#f6f3eb" />
     <meta name="color-scheme" content="light dark" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}

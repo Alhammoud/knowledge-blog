@@ -5,8 +5,34 @@ on:
 permissions:
   contents: read
 jobs:
-  publish:
+  authorize:
     if: github.event.issue.pull_request && startsWith(github.event.comment.body, '/publish ') && github.event.comment.user.type == 'User'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      allowed: ${{ steps.actor.outputs.allowed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check publishing account
+        id: actor
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const { comment } = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH));
+          const authors = JSON.parse(fs.readFileSync('editorial/authors.json'));
+          const allowed = authors.some(a => a.githubId === comment.user.id && (a.id === 'alhammoud' || a.selfPublish));
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'allowed=' + allowed + '\n');
+          if (!allowed) {
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, 'Editorial approval rejected. This GitHub account has no publishing delegation. No publication write attempted.\n');
+            process.exitCode = 1;
+          }
+          JS
+  publish:
+    needs: authorize
+    if: needs.authorize.outputs.allowed == 'true'
     runs-on: ubuntu-latest
     environment: editorial-publisher
     timeout-minutes: 55
@@ -19,35 +45,19 @@ jobs:
           ref: main
           fetch-depth: 0
           persist-credentials: false
-      - name: Check publishing account
-        id: actor
-        run: |
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          const { comment } = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH));
-          const authors = JSON.parse(fs.readFileSync('editorial/authors.json'));
-          const allowed = authors.some(a => a.githubId === comment.user.id && (a.id === 'alhammoud' || a.selfPublish));
-          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'allowed=' + allowed + '\n');
-          JS
-      - if: steps.actor.outputs.allowed == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version-file: .nvmrc
-      - if: steps.actor.outputs.allowed == 'true'
-        run: npm ci
-      - if: steps.actor.outputs.allowed == 'true'
-        id: app
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
-        with:
-          client-id: ${{ vars.PUBLISHER_CLIENT_ID }}
-          private-key: ${{ secrets.PUBLISHER_PRIVATE_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
-          permission-actions: read
-          permission-checks: read
-      - if: steps.actor.outputs.allowed == 'true'
-        run: node scripts/publish-request.mjs
+      - run: npm ci
+      - name: Preflight, publish and verify
+        id: publisher
+        run: node scripts/run-publisher.mjs
         env:
-          APP_TOKEN: ${{ steps.app.outputs.token }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://alhammoud.github.io' }}
-          BASE_PATH: ${{ vars.BASE_PATH || '/knowledge-blog' }}
+          PUBLISHER_CLIENT_ID: ${{ vars.PUBLISHER_CLIENT_ID }}
+          PUBLISHER_PRIVATE_KEY: ${{ secrets.PUBLISHER_PRIVATE_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          BASE_PATH: ${{ vars.BASE_PATH }}
+      - name: Report setup failure
+        if: failure() && steps.publisher.outcome == 'skipped'
+        run: |
+          echo 'Publisher setup failed before any publication write. Inspect the failed checkout, Node setup or npm ci step. Rerun the original request once setup succeeds.' >> "$GITHUB_STEP_SUMMARY"

@@ -7,6 +7,7 @@ import Icon from '../../../components/Icon.astro';
 import {
   getArticles,
   articlePath,
+  approvedArticleHash,
   translations,
   relatedArticles,
   readingTime,
@@ -73,6 +74,7 @@ const schema = {
   noindex={draftPreview}
   type="article"
   authorName={byline}
+  articleHash={approvedArticleHash(article)}
   publishedAt={d.publishedAt}
   updatedAt={d.updatedAt}
   structuredData={schema}
