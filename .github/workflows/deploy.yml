@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 15
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
+      PUBLISHER_BUILD_SHA: ${{ github.sha }}
       SITE_URL: ${{ vars.SITE_URL || 'https://alhammoud.github.io' }}
       BASE_PATH: ${{ vars.BASE_PATH || '/knowledge-blog' }}
     steps:

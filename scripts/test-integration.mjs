@@ -12,6 +12,7 @@ import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import matter from 'gray-matter';
+import { load } from 'cheerio';
 import { fingerprint } from './editorial-core.mjs';
 const source = process.cwd(),
   dir = mkdtempSync(join(tmpdir(), 'knowledge-blog-test-'));
@@ -101,7 +102,23 @@ try {
   };
   writeFileSync(join(dir, 'editorial/approvals.json'), JSON.stringify(ledger));
   run(['scripts/editorial.mjs', 'check']);
-  run(['node_modules/astro/bin/astro.mjs', 'build']);
+  const buildSha = 'a'.repeat(40);
+  run(['node_modules/astro/bin/astro.mjs', 'build'], dir, {
+    PUBLISHER_BUILD_SHA: buildSha,
+  });
+  const html = readFileSync(
+    join(dir, 'dist/en/articles/learning-to-question/index.html'),
+    'utf8',
+  );
+  const $ = load(html);
+  if (
+    $('meta[name=publisher-build]').attr('content') !== buildSha ||
+    $('meta[name=article-sha256]').attr('content') !==
+      ledger['src/content/articles/en/learning-to-question.md'].sha256
+  )
+    throw new Error(
+      'Public fixture is missing its exact approval hash or build commit.',
+    );
   run(['scripts/check-site.mjs']);
   for (const path of [
     'ar/articles/learning-to-question/index.html',
