@@ -20,7 +20,8 @@
     "approve": "node scripts/editorial.mjs approve",
     "test:integration": "node scripts/test-integration.mjs",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "admin": "node --env-file-if-exists=.env.admin admin/server.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "8.1.6",
