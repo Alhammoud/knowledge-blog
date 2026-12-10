@@ -15,6 +15,23 @@ function files(dir) {
 const errors = [],
   all = files(dist),
   html = all.filter((f) => f.endsWith('.html'));
+// The dashboard runs from a separate Node process and must never ship with Pages.
+for (const file of all) {
+  const route = relative(dist, file).split(sep).join('/');
+  if (
+    /^(?:admin|api|auth|article|preview|login|logout)(?:[/.]|$)/.test(route)
+  ) {
+    errors.push(`Private admin route in public output: ${route}`);
+  }
+  if (
+    /\.(?:html|m?js|json|map)$/.test(file) &&
+    /ADMIN_OAUTH_CLIENT_SECRET|ADMIN_GITHUB_READ_TOKEN/.test(
+      readFileSync(file, 'utf8'),
+    )
+  ) {
+    errors.push(`Private admin data or UI in public output: ${route}`);
+  }
+}
 function localFile(url) {
   const pathname = decodeURIComponent(url.pathname);
   if (base && pathname !== base && !pathname.startsWith(base + '/'))
