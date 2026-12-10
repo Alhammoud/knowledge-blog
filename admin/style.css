@@ -108,6 +108,9 @@ select {
   color: var(--ink);
   background: var(--white);
 }
+input:placeholder-shown {
+  direction: rtl;
+}
 .button {
   display: inline-flex;
   align-items: center;

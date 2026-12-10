@@ -133,7 +133,7 @@ ${rows
 <h3><a href="/article?${escape(new URLSearchParams({ key: article.key }))}" lang="${article.lang}">${bidi(article.title)}</a></h3>
 <p>${bidi(article.author)} <span aria-hidden="true">·</span> ${bidi(langs[article.lang])}</p>
 </div><div class="row-meta">${badge(article.status)}
-<p>الاعتماد ${article.approval ? 'مسجّل' : article.status === 'pending' ? 'قيد الانتظار' : missing}</p>
+<p>حالة الاعتماد ${article.approval ? 'مسجّلة' : article.status === 'pending' ? 'قيد الانتظار' : missing}</p>
 <p>آخر تعديل ${date(article.updatedAt)}</p></div></article></li>`,
   )
   .join('')}
