@@ -62,5 +62,13 @@
     "reviewedCommit": "721a4354ac3da13080cf52df36a5175e49f9483b",
     "approvedAt": "2026-12-11T14:26:12Z",
     "approvalComment": 7623552998
+  },
+  "src/content/articles/ar/religion-mirror-human-consciousness.md": {
+    "sha256": "069d4da9fe418c9c44ff660bb26acf85780fbc4caf67038161c63a8e5f859e66",
+    "editor": "Alhammoud",
+    "githubId": 45689826,
+    "reviewedCommit": "6c27cf3fdd58df12c00222e677848dd473a69ef4",
+    "approvedAt": "2026-12-11T17:22:35Z",
+    "approvalComment": 7628728799
   }
 }
