@@ -38,5 +38,13 @@
     "reviewedCommit": "adc49e2042a4ff054ff6ea03fc6094e446b6d49e",
     "approvedAt": "2026-12-11T00:38:12Z",
     "approvalComment": 7605524916
+  },
+  "src/content/articles/ar/حين يتحول الشعور إلى حقيقة.md": {
+    "sha256": "183d8c5d9099fbf5b64dcd4f6f71394a6d43f8bb30d54de0458699d631253eea",
+    "editor": "Alhammoud",
+    "githubId": 45689826,
+    "reviewedCommit": "dfb056eed6e715fba454e3488acc8f89cd2cef1e",
+    "approvedAt": "2026-12-11T13:17:09Z",
+    "approvalComment": 7621700595
   }
 }
