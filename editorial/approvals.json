@@ -46,5 +46,13 @@
     "reviewedCommit": "dfb056eed6e715fba454e3488acc8f89cd2cef1e",
     "approvedAt": "2026-12-11T13:17:09Z",
     "approvalComment": 7621700595
+  },
+  "src/content/articles/ar/أنا فكرة مؤقتة في عقل الكون.md": {
+    "sha256": "d8ecc6a273893d508e87743f770cf9a61da17632eef52b9764f3772ad7dfc5bb",
+    "editor": "Alhammoud",
+    "githubId": 45689826,
+    "reviewedCommit": "98ab9b49806a95b612eb61e025e6cd01bab2d3c8",
+    "approvedAt": "2026-12-11T13:32:47Z",
+    "approvalComment": 7622101895
   }
 }
