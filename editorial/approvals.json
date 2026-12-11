@@ -30,5 +30,13 @@
     "githubId": 45689826,
     "reviewedCommit": "5f4af10be15c017a2a9dd53aab1ca14ddccb6572",
     "approvedAt": "2026-12-04T23:23:56Z"
+  },
+  "src/content/articles/ar/السؤال الجيد بداية معرفة.md": {
+    "sha256": "ed9473c4e25079c6147a1c901fa35f14152730c0deb74670e41f66d1ad2d7671",
+    "editor": "Alhammoud",
+    "githubId": 45689826,
+    "reviewedCommit": "adc49e2042a4ff054ff6ea03fc6094e446b6d49e",
+    "approvedAt": "2026-12-11T00:38:12Z",
+    "approvalComment": 7605524916
   }
 }
