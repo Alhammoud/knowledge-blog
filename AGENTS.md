@@ -25,3 +25,8 @@ This is an Arabic-first Astro/TypeScript static publication with English and Ger
 - Never commit `dist`, `.astro`, local previews, tokens, or test output.
 
 Read `docs/PUBLISHING.md` and `docs/ARCHITECTURE.md` before changing the workflow.
+
+## WhatsApp channel
+
+- «جهّز نبذة واتساب» selects one published article. From the owner's connected account post `جهّز نبذة واتساب | LANG/URLSLUG` on its GitHub issue or PR. Return the workflow's exact text, public link and destination suffix for review. Resolve an ambiguous article first.
+- «انشر النبذة على قناتي» approves only that displayed preview. Post its full approval command from the owner's authenticated account on the same thread. Follow the workflow receipt. A changed destination or version needs a new review. See [the channel test and recovery guide](docs/WHATSAPP.ar.md).
