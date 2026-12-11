@@ -54,5 +54,13 @@
     "reviewedCommit": "98ab9b49806a95b612eb61e025e6cd01bab2d3c8",
     "approvedAt": "2026-12-11T13:32:47Z",
     "approvalComment": 7622101895
+  },
+  "src/content/articles/ar/wishful-thinking.md": {
+    "sha256": "4f89996ca62b7531d6daa0721849ced29b92e9717187ce0680d4be7a93340e83",
+    "editor": "Alhammoud",
+    "githubId": 45689826,
+    "reviewedCommit": "721a4354ac3da13080cf52df36a5175e49f9483b",
+    "approvedAt": "2026-12-11T14:26:12Z",
+    "approvalComment": 7623552998
   }
 }
