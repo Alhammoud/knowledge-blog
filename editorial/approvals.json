@@ -70,5 +70,13 @@
     "reviewedCommit": "6c27cf3fdd58df12c00222e677848dd473a69ef4",
     "approvedAt": "2026-12-11T17:22:35Z",
     "approvalComment": 7628728799
+  },
+  "src/content/articles/ar/information-knowledge-understanding-awareness.md": {
+    "sha256": "1ef18510c095fafa2bc842f5f4e0e235e5ea47dbf2a2c5babd4a2f5ff4c9e6e9",
+    "editor": "Alhammoud",
+    "githubId": 45689826,
+    "reviewedCommit": "af404517fc0ac1b204807730938b640e4c110b83",
+    "approvedAt": "2026-12-11T21:41:28Z",
+    "approvalComment": 7635819529
   }
 }
