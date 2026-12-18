@@ -78,5 +78,13 @@
     "reviewedCommit": "af404517fc0ac1b204807730938b640e4c110b83",
     "approvedAt": "2026-12-11T21:41:28Z",
     "approvalComment": 7635819529
+  },
+  "src/content/articles/ar/تحرير العقل المعطل.md": {
+    "sha256": "fc4506c6cfc56081cfa3705636ab5384ba8316ee6652fc4735452f6c0b726aef",
+    "editor": "Alhammoud",
+    "githubId": 45689826,
+    "reviewedCommit": "aa23ba55238efd41ba6d310587ab55b761cfa64e",
+    "approvedAt": "2026-12-18T14:40:29Z",
+    "approvalComment": 7843695077
   }
 }
